@@ -15,10 +15,11 @@
 
    /v3, the layout with the home page's own voice:
      the first picture, its title ("We compose moments worth remembering.") and its buttons are the home page's,
-     with the longer line of /v2 under the title;
+     with a line under the title that names what the agency sells;
      the logos are the clients' own files, in their colours, each on a white tile, moving from right to left
-     without a frame (a logo added to the home page's list joins the line);
-     the services keep the home page's panels, the projects slide sideways, all of them; the titles are the home page's.
+     without a frame, after a small "Trusted by" label (a logo added to the home page's list joins the line);
+     the services keep the home page's panels, the projects slide sideways, all of them; their titles are the home page's;
+     the agency and the approach have their own words ("v3.…"): who does the work, then what the client receives at each step.
 
    Same look as the rest of the site: its styles (style.css), plus assets/css/versions.css for the layout.
    The French words are in assets/js/i18n.js under "v2.…": the pages switch language in place, at the same address. */
@@ -57,7 +58,9 @@ function versionPage(home, id) {
     swap(/<span data-i18n="hero.cta">[^<]*<\/span>/, '<span data-i18n="v2.hero.cta">Start your project</span>', 'the first button');
     swap(/<span data-i18n="hero.cta2">[^<]*<\/span>/, '<span data-i18n="v2.hero.cta2">Explore our work</span>', 'the second button');
   }
-  swap(/<p class="hero__lede" data-i18n="hero.lede">[^<]*<\/p>/, '<p class="hero__lede" data-i18n="v2.hero.lede">We design, produce and deliver corporate events across Morocco. From creative concept to final execution, one agency brings it all together.</p>', 'the lede');
+  swap(/<p class="hero__lede" data-i18n="hero.lede">[^<]*<\/p>/, V.words === 'new'
+    ? '<p class="hero__lede" data-i18n="v2.hero.lede">We design, produce and deliver corporate events across Morocco. From creative concept to final execution, one agency brings it all together.</p>'
+    : '<p class="hero__lede" data-i18n="v3.hero.lede">We design, produce and run corporate events across Morocco: conferences, ceremonies, receptions, and the stage, sound and screens behind them.</p>', 'the lede');
 
   // the clients: their logos right under the first picture (white copies in a band, or their own files in a moving line);
   // their section keeps only the quotes
@@ -76,7 +79,7 @@ ${logos.map(m => `            <li class="client"><img src="assets/img/clients/${
 <section class="trust trust--move" id="clients" aria-labelledby="trust-t">
   <div class="wrap">
     <div class="trust__line" data-reveal>
-      ${label}
+      <h2 class="eyebrow trust__pill" id="trust-t"><i aria-hidden="true"></i><span data-i18n="v3.cl.pill">Trusted by</span></h2>
       <div class="trust__marquee">
         <div class="trust__track" style="animation-duration: ${Math.round(logos.length * 2 * 4.4)}s">
 ${[false, true, true, true].map(group).join('\n')}
@@ -105,15 +108,18 @@ ${logos.map(m => `        <li><img src="assets/img/clients/${m[1]}-white.png" al
   const about = must(/<!-- About -->\n<section class="about section" id="about">[\s\S]*?<\/section>\n\n/.exec(s), 'the agency section')[0];
   const principles = must(/ *<p class="pillars__h"[\s\S]*?<p class="about__more"[^\n]*\n/.exec(about), 'the principles')[0];
   swap(about, '', 'the agency section');
-  const craft = `<!-- The agency: creativity meets technical precision -->
+  const said = V.words === 'new'
+    ? ['<span data-i18n="v2.about.t1">Creativity meets technical</span> <em data-i18n="v2.about.t2">precision.</em>', '<p class="lede" data-reveal data-i18n="v2.about.p1">One team. Every detail. From the first brief to the final cue.</p>']
+    : ['<span data-i18n="v3.about.t1">Designed and run by the</span> <em data-i18n="v3.about.t2">same team.</em>', must(/<p class="lede"[^>]*data-i18n="about\.p1">[^<]*<\/p>/.exec(about), 'the first lines of the agency')[0]];
+  const craft = `<!-- The agency, next to the sound desk -->
 <section class="craft section" id="about">
   <div class="wrap">
     <div class="craft__box">
       <figure class="craft__media" data-reveal="clip"><div class="media" data-img="craft" data-parallax="0.06"></div></figure>
       <div class="craft__text">
         <p class="eyebrow" data-reveal><i></i><span data-i18n="about.eyebrow">The Agency</span></p>
-        <h2 class="h2" data-reveal><span data-i18n="v2.about.t1">Creativity meets technical</span> <em data-i18n="v2.about.t2">precision.</em></h2>
-        <p class="lede" data-reveal data-i18n="v2.about.p1">One team. Every detail. From the first brief to the final cue.</p>
+        <h2 class="h2" data-reveal>${said[0]}</h2>
+        ${said[1]}
 ${principles.replace(/^ {6}/gm, '        ')}      </div>
     </div>
   </div>
@@ -121,6 +127,17 @@ ${principles.replace(/^ {6}/gm, '        ')}      </div>
 
 `;
   swap('<!-- Process -->\n', craft + '<!-- Process -->\n', 'the approach section');
+
+  // /v3, the agency and the approach in its own words: nothing said twice, and the words of a company event
+  if (V.words === 'home') {
+    const word = (key, text) => swap(new RegExp('data-i18n="' + key.replace(/\./g, '\\.') + '">[^<]*<'), `data-i18n="v3.${key}">${text}<`, 'the words "' + key + '"');
+    word('about.v3', 'One person answers, whatever the question.');
+    word('pr.title', 'You always know what comes next.');
+    word('pr.1.t', 'Brief'); word('pr.1.d', 'Your objective, your audience, your message. Then the date, the city and the budget.');
+    word('pr.2.t', 'Proposal'); word('pr.2.d', 'A creative concept, mood boards and a clear budget: what your event will look like, and what it will cost.');
+    word('pr.3.t', 'Preparation'); word('pr.3.d', 'Venue, suppliers, technicians and schedules, coordinated by one dedicated producer.');
+    word('pr.4.t', 'Show day'); word('pr.4.d', 'Our own team sets up, runs every cue from the control desk, then dismantles. You look after your guests.');
+  }
 
   // the services: four cards (or the home page's panels, left as they are)
   if (V.words === 'new') swap(/<h2 class="h2" data-reveal data-i18n="srv.title">[^<]*<\/h2>/, '<h2 class="h2" data-reveal data-i18n="v2.srv.title">Built to make an impact.</h2>', 'the title of the services');
