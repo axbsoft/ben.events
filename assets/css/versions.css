@@ -114,3 +114,7 @@
   .srv--cards { grid-template-columns: 1fr; gap: 28px; }
   .srv--cards .srv__media { aspect-ratio: 16 / 11; }
 }
+
+/* ---------- /v3, the contact: a plain dark panel (no red and teal glows drifting behind the form) ---------- */
+[data-layout="v3"] .contact__glow, [data-layout="v3"] .contact::after { display: none; }
+[data-layout="v3"] .contact__grid { -webkit-backdrop-filter: none; backdrop-filter: none; }
