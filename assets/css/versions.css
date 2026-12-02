@@ -1,11 +1,12 @@
-/* benevents agency — /v2, a second layout of the home page (v2.html, written by tools/site/v2.mjs).
+/* benevents agency — /v2 and /v3, other layouts of the home page (v2.html, v3.html, written by tools/site/versions.mjs).
    The look is the site's (style.css: its fonts, its four colours, its rounded cards and buttons);
-   this file only lays out the sections that are new or shaped differently. */
+   this file only lays out the sections that are new or shaped differently.
+   <html data-layout="v2|v3"> tells the two apart where they differ. */
 
-/* the first picture: a conference, seen from the back of the room */
-.media--hero { background-image: url("../img/hero-v2.webp"); }
-@media (max-width: 700px) and (max-aspect-ratio: 5/8) { .media--hero { background-image: url("../img/hero-v2-phone.webp"); } }
-.hero__title { font-size: clamp(46px, 7.4vw, 128px); }
+/* /v2, the first picture: a conference, seen from the back of the room (/v3 keeps the home page's) */
+[data-layout="v2"] .media--hero { background-image: url("../img/hero-v2.webp"); }
+@media (max-width: 700px) and (max-aspect-ratio: 5/8) { [data-layout="v2"] .media--hero { background-image: url("../img/hero-v2-phone.webp"); } }
+[data-layout="v2"] .hero__title { font-size: clamp(46px, 7.4vw, 128px); }
 
 /* a word of a heading in the italic of the site, in its colours (as in the first picture) */
 .h1 em, .h2 em {
@@ -30,6 +31,18 @@
 .trust__logos img { height: 30px; width: auto; max-width: 112px; object-fit: contain; opacity: .7; transition: opacity .3s; }      /* white copies of the logos */
 .trust__logos li:hover img { opacity: 1; }
 .trust__logos img[src*="/hp-"], .trust__logos img[src*="/we-"], .trust__logos img[src*="/axa-"], .trust__logos img[src*="/caf-"] { height: 38px; }
+/* /v3: the clients' own logos, in their colours, on a white band (several are dark: they need the white) */
+.trust--real .trust__row { background: #fff; border-color: #fff; color: #0b0b0d; }
+.trust--real .trust__label { color: #0b0b0d; border-right-color: rgba(11, 11, 13, .14); }
+.trust--real .trust__label i { box-shadow: none; }
+.trust--real .trust__logos { gap: 16px 26px; }
+.trust--real .trust__logos li { flex: 1 1 0; height: 46px; }
+/* a long logo gets more of the row than a square one, so that all weigh about the same */
+.trust--real .trust__logos li:has(img[src*="attijariwafa"]) { flex-grow: 1.9; }
+.trust--real .trust__logos li:has(img[src*="societe-generale"]), .trust--real .trust__logos li:has(img[src*="efe-maroc"]) { flex-grow: 1.6; }
+.trust--real .trust__logos li:has(img[src*="allianz"]) { flex-grow: 1.3; }
+.trust--real .trust__logos li:has(img[src*="/axa"]), .trust--real .trust__logos li:has(img[src*="/hp"]), .trust--real .trust__logos li:has(img[src*="/we."]), .trust--real .trust__logos li:has(img[src*="/caf"]) { flex-grow: .62; }
+.trust--real .trust__logos img, .trust--real .trust__logos img[src] { width: 100%; height: 100%; max-width: none; object-fit: contain; opacity: 1; }
 .clients { padding: 0; }
 .clients .voices:not([hidden]) { margin: 0 auto; padding-bottom: clamp(90px, 12vw, 170px); }
 
@@ -84,6 +97,7 @@
   .trust__label { max-width: none; padding-right: 0; border-right: 0; }
   .trust__logos { width: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 26px 20px; }
   .trust__logos img { max-width: 100%; }
+  .trust--real .trust__logos li { height: 40px; }
   .srv--cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 12px; }
 }
 @media (max-width: 900px) {
@@ -93,6 +107,9 @@
 @media (max-width: 700px) {
   .trust__logos { gap: 22px 14px; }
   .trust__logos img { height: 22px; }
+  .trust--real .trust__row { padding: 22px 18px 24px; }
+  .trust--real .trust__logos { gap: 20px 16px; }
+  .trust--real .trust__logos li { height: 30px; }
   .trust__logos img[src*="/hp-"], .trust__logos img[src*="/we-"], .trust__logos img[src*="/axa-"], .trust__logos img[src*="/caf-"] { height: 28px; }
   .srv--cards { grid-template-columns: 1fr; gap: 28px; }
   .srv--cards .srv__media { aspect-ratio: 16 / 11; }

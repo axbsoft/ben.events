@@ -134,7 +134,7 @@ window.BEN_I18N = {
 
     'cl.eyebrow': 'Ils nous font confiance',
     'cl.title': 'Des marques qui ne laissent rien au hasard.',
-    // /v2, a second layout of the home page (tools/site/v2.mjs)
+    // /v2 and /v3, other layouts of the home page (tools/site/versions.mjs)
     'v2.hero.l1': 'Des événements d’exception.',
     'v2.hero.l2': 'Réglés à la',
     'v2.hero.l3': 'perfection.',

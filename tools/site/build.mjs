@@ -5,7 +5,7 @@
    This tool turns that into what a search engine (or a visitor arriving from one) is served:
 
      fr.html                                the home page in French                      -> /fr
-     v2.html                                a second layout of the home, for review     -> /v2 (tools/site/v2.mjs; out of search engines)
+     v2.html, v3.html                       other layouts of the home, for review       -> /v2, /v3 (tools/site/versions.mjs; out of search engines)
      services/<slug>.html                   one page per service, in English             -> /services/<slug>
      fr/services/<slug>.html                the same in French                           -> /fr/services/<slug>
      projects.html, projects/<id>.html      the list of projects and one page each       -> /projects, /projects/<id>
@@ -52,7 +52,7 @@ import { GUIDE_WORDS } from './guides.mjs';
 import { PRODUCTION, STAGE_OFFER, PRODUCTION_WORDS } from './production.mjs';
 import { CONTRACTS, ROLES, LANGUAGES, CAREER_WORDS, WORK_WORDS, FORM_WORDS } from './careers.mjs';
 import { REG_WORDS, SAMPLE_GUESTS } from './registration.mjs';
-import { v2Page } from './v2.mjs';
+import { v2Page, v3Page } from './versions.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SITE = 'https://www.ben.events';
@@ -442,8 +442,9 @@ function pageHref(l, page) {
   throw new Error('unknown page: ' + page);
 }
 write('fr.html', french(home));
-// /v2: a second layout of the home page, for review (out of search engines)
+// /v2 and /v3: other layouts of the home page, for review (out of search engines)
 write('v2.html', v2Page(home));
+write('v3.html', v3Page(home));
 
 /* ---------- 2. the pages of the services and of the projects ---------- */
 const BRAND = '<span class="brand"><span class="brand__w"><b>ben</b>events</span><span class="brand__bar"><i></i><i></i><i></i><i></i></span><span class="brand__a">agency</span></span>';
