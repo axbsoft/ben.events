@@ -115,6 +115,10 @@
   .srv--cards .srv__media { aspect-ratio: 16 / 11; }
 }
 
-/* ---------- /v3, the contact: a plain dark panel (no red and teal glows drifting behind the form) ---------- */
+/* ---------- /v3, the contact: the red and teal glows drift inside the panel, cut at its rounded corners,
+   and no longer behind it (where they showed around the box and across the page) ---------- */
 [data-layout="v3"] .contact__glow, [data-layout="v3"] .contact::after { display: none; }
-[data-layout="v3"] .contact__grid { -webkit-backdrop-filter: none; backdrop-filter: none; }
+[data-layout="v3"] .contact__grid { overflow: hidden; background: #111114; -webkit-backdrop-filter: none; backdrop-filter: none; }
+[data-layout="v3"] .contact__grid::before, [data-layout="v3"] .contact__grid::after { content: ""; position: absolute; z-index: -1; pointer-events: none; }
+[data-layout="v3"] .contact__grid::before { width: 60vw; height: 60vw; left: -18vw; top: -22vw; background: radial-gradient(closest-side, rgba(233, 75, 91, .17), transparent); animation: drift 16s ease-in-out infinite alternate; }
+[data-layout="v3"] .contact__grid::after { width: 50vw; height: 50vw; right: -14vw; bottom: -24vw; background: radial-gradient(closest-side, rgba(0, 173, 176, .14), transparent); animation: drift 19s ease-in-out infinite alternate-reverse; }
