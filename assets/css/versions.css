@@ -31,18 +31,19 @@
 .trust__logos img { height: 30px; width: auto; max-width: 112px; object-fit: contain; opacity: .7; transition: opacity .3s; }      /* white copies of the logos */
 .trust__logos li:hover img { opacity: 1; }
 .trust__logos img[src*="/hp-"], .trust__logos img[src*="/we-"], .trust__logos img[src*="/axa-"], .trust__logos img[src*="/caf-"] { height: 38px; }
-/* /v3: the clients' own logos, in their colours, on a white band (several are dark: they need the white) */
-.trust--real .trust__row { background: #fff; border-color: #fff; color: #0b0b0d; }
-.trust--real .trust__label { color: #0b0b0d; border-right-color: rgba(11, 11, 13, .14); }
-.trust--real .trust__label i { box-shadow: none; }
-.trust--real .trust__logos { gap: 16px 26px; }
-.trust--real .trust__logos li { flex: 1 1 0; height: 46px; }
-/* a long logo gets more of the row than a square one, so that all weigh about the same */
-.trust--real .trust__logos li:has(img[src*="attijariwafa"]) { flex-grow: 1.9; }
-.trust--real .trust__logos li:has(img[src*="societe-generale"]), .trust--real .trust__logos li:has(img[src*="efe-maroc"]) { flex-grow: 1.6; }
-.trust--real .trust__logos li:has(img[src*="allianz"]) { flex-grow: 1.3; }
-.trust--real .trust__logos li:has(img[src*="/axa"]), .trust--real .trust__logos li:has(img[src*="/hp"]), .trust--real .trust__logos li:has(img[src*="/we."]), .trust--real .trust__logos li:has(img[src*="/caf"]) { flex-grow: .62; }
-.trust--real .trust__logos img, .trust--real .trust__logos img[src] { width: 100%; height: 100%; max-width: none; object-fit: contain; opacity: 1; }
+/* /v3: the clients' own logos, in their colours, each on a white tile (several are dark: they need the white),
+   moving from right to left. No frame around the line: the first picture ends with a framed line of its own,
+   and two frames one under the other compete. The tile is the home page's (.client), always in colour. */
+.trust--move { padding-top: clamp(26px, 3.2vw, 50px); }
+.trust__line { display: flex; align-items: center; gap: clamp(20px, 2.6vw, 40px); }
+.trust--move .trust__label { padding-right: clamp(20px, 2.6vw, 40px); }
+.trust__marquee { flex: 1; min-width: 0; overflow: hidden; padding: 10px 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.trust__track { display: flex; width: max-content; animation: marquee 88s linear infinite; }   /* its duration is set on the element, from the number of logos */
+.trust__marquee:hover .trust__track { animation-play-state: paused; }
+.trust__group { display: flex; flex: none; }
+.trust--move .client { width: clamp(128px, 11vw, 168px); height: clamp(72px, 6.2vw, 94px); margin-right: 10px; padding: 14px 20px; border-radius: 18px; }
+.trust--move .client img { filter: none; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .trust__marquee { overflow-x: auto; } }   /* still: the line can be scrolled by hand */
 .clients { padding: 0; }
 .clients .voices:not([hidden]) { margin: 0 auto; padding-bottom: clamp(90px, 12vw, 170px); }
 
@@ -97,7 +98,8 @@
   .trust__label { max-width: none; padding-right: 0; border-right: 0; }
   .trust__logos { width: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 26px 20px; }
   .trust__logos img { max-width: 100%; }
-  .trust--real .trust__logos li { height: 40px; }
+  .trust__line { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .trust__marquee { flex: none; width: calc(100% + 2 * var(--pad)); margin: 0 calc(-1 * var(--pad)); }   /* from one edge of the screen to the other */
   .srv--cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 12px; }
 }
 @media (max-width: 900px) {
@@ -107,9 +109,7 @@
 @media (max-width: 700px) {
   .trust__logos { gap: 22px 14px; }
   .trust__logos img { height: 22px; }
-  .trust--real .trust__row { padding: 22px 18px 24px; }
-  .trust--real .trust__logos { gap: 20px 16px; }
-  .trust--real .trust__logos li { height: 30px; }
+  .trust--move .client { width: 124px; height: 70px; padding: 13px 18px; border-radius: 16px; margin-right: 8px; }
   .trust__logos img[src*="/hp-"], .trust__logos img[src*="/we-"], .trust__logos img[src*="/axa-"], .trust__logos img[src*="/caf-"] { height: 28px; }
   .srv--cards { grid-template-columns: 1fr; gap: 28px; }
   .srv--cards .srv__media { aspect-ratio: 16 / 11; }

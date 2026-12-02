@@ -4,27 +4,28 @@
 
    What the two share (the layout):
      the clients' logos right under the first picture;
-     the four services as four cards;
      the agency as "Creativity meets technical precision", next to the sound desk, after the projects;
      the approach, the map, the photo wall and the contact form as on the home page.
 
    /v2, the layout with new words and pictures:
      the first picture is a conference, "Extraordinary events. Engineered to perfection.";
-     the logos are white copies (assets/img/clients/*-white.png);
-     the projects are a grid, the first two large; new titles for the services, the projects and the contact.
+     the logos are white copies (assets/img/clients/*-white.png), in a framed band;
+     the four services are four cards; the projects are a grid, the first two large;
+     new titles for the services, the projects and the contact.
 
    /v3, the layout with the home page's own voice:
      the first picture, its title ("We compose moments worth remembering.") and its buttons are the home page's,
      with the longer line of /v2 under the title;
-     the logos are the clients' own files, in their colours, on a white band;
-     the projects slide sideways, all of them, as on the home page; the titles are the home page's.
+     the logos are the clients' own files, in their colours, each on a white tile, moving from right to left
+     without a frame (a logo added to the home page's list joins the line);
+     the services keep the home page's panels, the projects slide sideways, all of them; the titles are the home page's.
 
    Same look as the rest of the site: its styles (style.css), plus assets/css/versions.css for the layout.
    The French words are in assets/js/i18n.js under "v2.…": the pages switch language in place, at the same address. */
 
 const VERSIONS = {
-  v2: { n: 2, words: 'new', logos: 'white', projects: 'grid' },
-  v3: { n: 3, words: 'home', logos: 'real', projects: 'strip' },
+  v2: { n: 2, words: 'new', logos: 'white', services: 'cards', projects: 'grid' },
+  v3: { n: 3, words: 'home', logos: 'move', services: 'panels', projects: 'strip' },
 };
 
 function versionPage(home, id) {
@@ -58,20 +59,39 @@ function versionPage(home, id) {
   }
   swap(/<p class="hero__lede" data-i18n="hero.lede">[^<]*<\/p>/, '<p class="hero__lede" data-i18n="v2.hero.lede">We design, produce and deliver corporate events across Morocco. From creative concept to final execution, one agency brings it all together.</p>', 'the lede');
 
-  // the clients: their logos right under the first picture (white copies, or their own files on a white band);
+  // the clients: their logos right under the first picture (white copies in a band, or their own files in a moving line);
   // their section keeps only the quotes
   const clients = must(/<section class="clients" id="clients">[\s\S]*?<\/section>\n/.exec(s), 'the clients section')[0];
-  const group = must(/<div class="clients__group">([\s\S]*?)<\/div>\n\s*<div class="clients__group" aria-hidden="true">/.exec(clients), 'the logos')[1];
-  const logos = [...group.matchAll(/<img src="assets\/img\/clients\/([a-z0-9-]+)\.(svg|png)" alt="([^"]+)"/g)];
+  const list = must(/<div class="clients__group">([\s\S]*?)<\/div>\n\s*<div class="clients__group" aria-hidden="true">/.exec(clients), 'the logos')[1];
+  const logos = [...list.matchAll(/<img src="assets\/img\/clients\/([a-z0-9-]+)\.(svg|png)" alt="([^"]+)"/g)];
   must(logos.length, 'a logo');
-  const src = m => V.logos === 'white' ? `${m[1]}-white.png` : `${m[1]}.${m[2]}`;
-  const trust = `<!-- Clients: their logos, right under the first picture -->
-<section class="trust${V.logos === 'real' ? ' trust--real' : ''}" id="clients" aria-labelledby="trust-t">
+  const label = '<h2 class="trust__label" id="trust-t"><i aria-hidden="true"></i><span data-i18n="v2.cl.band">Trusted by leading brands and institutions.</span></h2>';
+  // the moving line: the logos four times over (the line slides by two of them, then starts again: wide enough for any screen);
+  // only the first is read out; its speed stays the same when a logo is added. The files are fetched with the page, after
+  // the rest (a logo waiting to be seen would arrive late: it enters from the side, already on screen)
+  const group = hidden => `          <ul class="trust__group"${hidden ? ' aria-hidden="true"' : ''}>
+${logos.map(m => `            <li class="client"><img src="assets/img/clients/${m[1]}.${m[2]}" alt="${hidden ? '' : m[3]}" decoding="async" fetchpriority="low"></li>`).join('\n')}
+          </ul>`;
+  const trust = V.logos === 'move' ? `<!-- Clients: their own logos, moving, right under the first picture -->
+<section class="trust trust--move" id="clients" aria-labelledby="trust-t">
+  <div class="wrap">
+    <div class="trust__line" data-reveal>
+      ${label}
+      <div class="trust__marquee">
+        <div class="trust__track" style="animation-duration: ${Math.round(logos.length * 2 * 4.4)}s">
+${[false, true, true, true].map(group).join('\n')}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+` : `<!-- Clients: their logos, right under the first picture -->
+<section class="trust" id="clients" aria-labelledby="trust-t">
   <div class="wrap">
     <div class="trust__row" data-reveal>
-      <h2 class="trust__label" id="trust-t"><i aria-hidden="true"></i><span data-i18n="v2.cl.band">Trusted by leading brands and institutions.</span></h2>
+      ${label}
       <ul class="trust__logos">
-${logos.map(m => `        <li><img src="assets/img/clients/${src(m)}" alt="${m[3]}" loading="lazy"></li>`).join('\n')}
+${logos.map(m => `        <li><img src="assets/img/clients/${m[1]}-white.png" alt="${m[3]}" loading="lazy"></li>`).join('\n')}
       </ul>
     </div>
   </div>
@@ -102,9 +122,9 @@ ${principles.replace(/^ {6}/gm, '        ')}      </div>
 `;
   swap('<!-- Process -->\n', craft + '<!-- Process -->\n', 'the approach section');
 
-  // the services: four cards
+  // the services: four cards (or the home page's panels, left as they are)
   if (V.words === 'new') swap(/<h2 class="h2" data-reveal data-i18n="srv.title">[^<]*<\/h2>/, '<h2 class="h2" data-reveal data-i18n="v2.srv.title">Built to make an impact.</h2>', 'the title of the services');
-  swap('<div class="srv">', '<div class="srv srv--cards">', 'the services');
+  if (V.services === 'cards') swap('<div class="srv">', '<div class="srv srv--cards">', 'the services');
 
   // the statement goes (the agency section says it now)
   swap(/<!-- Statement -->\n<section class="statement">[\s\S]*?<\/section>\n\n/, '', 'the statement');
