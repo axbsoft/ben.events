@@ -27,6 +27,7 @@
     service3: 'assets/img/reception-golden-spheres.jpg',
     service4: 'assets/img/production-desk.jpg',
     statement: ['assets/img/light-beams.jpg', 'center 22%'],
+    craft: ['assets/img/wall/sound-console.jpg', 'center 62%'],   // /v2, the agency: the sound desk before the stage
     reel: 'assets/img/film-cover.jpg'                           // the cover shown before the film plays
   };
   // the photo of each service is given with the service (assets/js/services.js)
@@ -235,9 +236,10 @@
       nearIO.unobserve(entry.target);
       if (entry.target === galleryEl) {
         // the portfolio slides sideways: its first photos load now, the others once it starts moving
-        var slots = $$('[data-img]', galleryEl);
-        slots.slice(0, 4).forEach(paint);
-        galleryLater = slots.slice(4);
+        // (as a grid, on /v2: the five a large screen shows)
+        var slots = $$('[data-img]', galleryEl), first = galleryEl.classList.contains('gallery--grid') ? 5 : 4;
+        slots.slice(0, first).forEach(paint);
+        galleryLater = slots.slice(first);
       } else paint(entry.target);
     });
   }, { rootMargin: '800px 0px' }) : null;
@@ -364,7 +366,7 @@
     labelViewer();
     root.lang = lang;
     var m = I18N.meta[lang];
-    if (m) { doc.title = m.title; var d = $('meta[name="description"]'); if (d) d.content = m.desc; }
+    if (m && !root.hasAttribute('data-keep-title')) { doc.title = m.title; var d = $('meta[name="description"]'); if (d) d.content = m.desc; }   // a page with its own title (/v2) keeps it
     $$('[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
     if (save) { try { localStorage.setItem('ben-lang', lang); } catch (e) {} }
     // each language has its address (/ in English, /fr in French): the address bar follows the language on screen
@@ -521,7 +523,7 @@
 
   /* ---------- Scroll-driven: nav, progress, parallax, gallery, wall ---------- */
   var nav = $('.nav'), prog = $('.progress b');
-  var gallery = galleryEl, gbar = $('.gallery__bar b');
+  var gallery = galleryEl && !galleryEl.classList.contains('gallery--grid') ? galleryEl : null, gbar = $('.gallery__bar b');   // a grid (/v2) does not slide sideways
   var parallax = $$('[data-parallax]');
   var lastY = 0, vh = window.innerHeight, maxX = 0, desktop = false, ticking = false;
   var GALLERY_PACE = 0.62;   // page scroll needed for each pixel the portfolio slides sideways

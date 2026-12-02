@@ -134,6 +134,21 @@ window.BEN_I18N = {
 
     'cl.eyebrow': 'Ils nous font confiance',
     'cl.title': 'Des marques qui ne laissent rien au hasard.',
+    // /v2, a second layout of the home page (tools/site/v2.mjs)
+    'v2.hero.l1': 'Des événements d’exception.',
+    'v2.hero.l2': 'Réglés à la',
+    'v2.hero.l3': 'perfection.',
+    'v2.hero.lede': 'Nous concevons, produisons et réalisons les événements des entreprises partout au Maroc. De l’idée créative au jour J, une seule agence réunit tout.',
+    'v2.hero.cta': 'Démarrer votre projet',
+    'v2.hero.cta2': 'Découvrir nos réalisations',
+    'v2.cl.band': 'Des marques et des institutions de premier plan nous font confiance.',
+    'v2.srv.title': 'Conçus pour marquer les esprits.',
+    'v2.gal.title': 'Des idées qui prennent vie.',
+    'v2.about.t1': 'La créativité rencontre la',
+    'v2.about.t2': 'précision technique.',
+    'v2.about.p1': 'Une seule équipe. Chaque détail. Du premier brief au dernier top.',
+    'v2.ct.t1': 'Créons ensemble',
+    'v2.ct.t2': 'l’exceptionnel.',
 
     'pr.eyebrow': 'Notre approche',
     'pr.title': 'De la première conversation au dernier toast.',

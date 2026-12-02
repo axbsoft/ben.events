@@ -1,0 +1,99 @@
+/* benevents agency — /v2, a second layout of the home page (v2.html, written by tools/site/v2.mjs).
+   The look is the site's (style.css: its fonts, its four colours, its rounded cards and buttons);
+   this file only lays out the sections that are new or shaped differently. */
+
+/* the first picture: a conference, seen from the back of the room */
+.media--hero { background-image: url("../img/hero-v2.webp"); }
+@media (max-width: 700px) and (max-aspect-ratio: 5/8) { .media--hero { background-image: url("../img/hero-v2-phone.webp"); } }
+.hero__title { font-size: clamp(46px, 7.4vw, 128px); }
+
+/* a word of a heading in the italic of the site, in its colours (as in the first picture) */
+.h1 em, .h2 em {
+  font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.02em; padding-right: .1em;
+  background: var(--grad-loop); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: sheen 12s linear infinite;
+}
+
+/* ---------- the clients, right under the first picture ---------- */
+.trust { padding: clamp(14px, 2vw, 26px) 0 0; }
+.trust__row {
+  display: flex; align-items: center; gap: clamp(24px, 3.4vw, 54px); padding: clamp(22px, 2.6vw, 34px) clamp(22px, 3vw, 44px);
+  border-radius: var(--r); background: var(--card); border: 1px solid var(--line);
+}
+.trust__label {
+  flex: none; display: flex; gap: 12px; max-width: 23ch; padding-right: clamp(24px, 3.4vw, 54px); border-right: 1px solid var(--line);
+  font-family: var(--sans); font-size: 15px; font-weight: 500; line-height: 1.4; letter-spacing: -.005em;
+}
+.trust__label i { flex: none; width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; background: var(--grad); box-shadow: 0 0 14px var(--c2); }
+.trust__logos { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 18px 26px; }
+.trust__logos li { flex: 0 1 auto; min-width: 0; display: flex; align-items: center; justify-content: center; }
+.trust__logos img { height: 30px; width: auto; max-width: 112px; object-fit: contain; opacity: .7; transition: opacity .3s; }      /* white copies of the logos */
+.trust__logos li:hover img { opacity: 1; }
+.trust__logos img[src*="/hp-"], .trust__logos img[src*="/we-"], .trust__logos img[src*="/axa-"], .trust__logos img[src*="/caf-"] { height: 38px; }
+.clients { padding: 0; }
+.clients .voices:not([hidden]) { margin: 0 auto; padding-bottom: clamp(90px, 12vw, 170px); }
+
+/* ---------- the services: four cards ---------- */
+.srv--cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; height: auto; }
+.srv--cards .srv__row, .srv--cards .srv__row.is-active { display: grid; grid-template-rows: auto 1fr; height: auto; flex: none; overflow: visible; border-radius: 0; }
+.srv--cards .srv__row::after { display: none; }
+.srv--cards .srv__media { position: relative; inset: auto; z-index: 0; grid-area: 1 / 1; aspect-ratio: 4 / 5; border-radius: var(--r); overflow: hidden; }
+.srv--cards .srv__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 8, 10, .35), rgba(8, 8, 10, 0) 30%, rgba(8, 8, 10, .55) 62%, rgba(8, 8, 10, .92)); }
+.srv--cards .srv__media .media, .srv--cards .srv__row.is-active .media { filter: saturate(.7) brightness(.8); transform: none; }
+.srv--cards .srv__row:hover .media, .srv--cards .srv__row:focus-within .media { filter: none; transform: scale(1.06); }
+.srv--cards .srv__body, .srv--cards .srv__row:not(.is-active) .srv__body { position: static; display: contents; padding: 0; }
+.srv--cards .srv__body h3, .srv--cards .srv__row.is-active h3 {
+  grid-area: 1 / 1; align-self: end; position: relative; z-index: 1; padding: 0 22px 24px;
+  font-size: clamp(22px, 2vw, 30px); animation: none;
+}
+.srv--cards .srv__body p, .srv--cards .srv__row.is-active p { display: block; grid-area: 2 / 1; margin-top: 16px; padding-right: 6px; font-size: 15px; line-height: 1.5; color: var(--mute); animation: none; }
+.srv--cards .srv__body ul, .srv--cards .srv__row.is-active ul { display: none; }
+.srv--cards .srv__more, .srv--cards .srv__row.is-active .srv__more { display: block; position: absolute; inset: 0; z-index: 2; margin: 0; font-size: 0; color: transparent; animation: none; }   /* the whole card opens the service */
+.srv--cards .srv__more::after { display: none; }
+.srv--cards .srv__num, .srv--cards .srv__row:not(.is-active) .srv__num { top: 18px; left: 18px; z-index: 1; }
+.srv--cards .srv__arrow { right: 18px; top: 18px; z-index: 1; transform: none; }
+.srv--cards .srv__row:hover .srv__arrow, .srv--cards .srv__row:focus-within .srv__arrow { transform: rotate(45deg); }
+
+/* ---------- the projects: the first two large, three after ---------- */
+.services { padding-bottom: clamp(40px, 5vw, 80px); }
+.gallery--grid .gallery__sticky { padding: clamp(40px, 5vw, 80px) 0 clamp(10px, 2vw, 30px); }
+.gallery--grid .gallery__bar { display: none; }
+@media (min-width: 901px) {
+  .gallery--grid .gallery__track { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 30px 14px; overflow: visible; scroll-snap-type: none; will-change: auto; }
+  .gallery--grid .card { width: auto; margin: 0; grid-column: span 2; }
+  .gallery--grid .card:nth-child(-n+2) { grid-column: span 3; }
+  .gallery--grid .card:nth-child(n+6), .gallery--grid .card--cta { display: none; }
+  .gallery--grid .card__media { aspect-ratio: 16 / 10.5; }
+  .gallery--grid .card:nth-child(n+3) .card__media { aspect-ratio: 4 / 3.2; }
+}
+
+/* ---------- the agency: creativity meets technical precision ---------- */
+.craft { padding-bottom: 0; }
+.craft__box { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-radius: var(--r); background: var(--card); border: 1px solid var(--line); overflow: hidden; }
+.craft__media { position: relative; overflow: hidden; min-height: 560px; }
+.craft__media .media { inset: -6% 0; }
+.craft__text { align-self: center; padding: clamp(40px, 5.4vw, 90px) clamp(26px, 4.4vw, 76px); }
+.craft .h2 { margin-bottom: 24px; max-width: 14ch; }
+.craft .lede { max-width: 34ch; }
+.craft .pillars__h { margin-top: 36px; }
+.craft .about__more { margin-top: 24px; }
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1100px) {
+  .trust__row { flex-direction: column; align-items: flex-start; }
+  .trust__label { max-width: none; padding-right: 0; border-right: 0; }
+  .trust__logos { width: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 26px 20px; }
+  .trust__logos img { max-width: 100%; }
+  .srv--cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 12px; }
+}
+@media (max-width: 900px) {
+  .craft__box { grid-template-columns: 1fr; }
+  .craft__media { min-height: 0; aspect-ratio: 4 / 3; }
+}
+@media (max-width: 700px) {
+  .trust__logos { gap: 22px 14px; }
+  .trust__logos img { height: 22px; }
+  .trust__logos img[src*="/hp-"], .trust__logos img[src*="/we-"], .trust__logos img[src*="/axa-"], .trust__logos img[src*="/caf-"] { height: 28px; }
+  .srv--cards { grid-template-columns: 1fr; gap: 28px; }
+  .srv--cards .srv__media { aspect-ratio: 16 / 11; }
+}

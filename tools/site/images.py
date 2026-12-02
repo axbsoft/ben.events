@@ -68,5 +68,19 @@ if not os.path.exists(phone) or os.path.getmtime(phone) < os.path.getmtime(hero)
         cw = round(h * 0.66)
         im.convert('RGB').crop(((w - cw) // 2, 0, (w - cw) // 2 + cw, h)).save(phone, 'WEBP', quality=70, method=6)
     made += 1
+# /v2 (a second layout of the home page): its first picture is the opening of a conference, a little darker and calmer
+v2src = os.path.join(IMG, 'conference-opening.jpg')
+for out, crop in (('hero-v2.webp', False), ('hero-v2-phone.webp', True)):
+    path = os.path.join(IMG, out)
+    if not os.path.exists(path) or os.path.getmtime(path) < os.path.getmtime(v2src):
+        from PIL import ImageEnhance
+        with Image.open(v2src) as im:
+            im = ImageEnhance.Contrast(ImageEnhance.Brightness(ImageEnhance.Color(im.convert('RGB')).enhance(.82)).enhance(.84)).enhance(1.06)
+            if crop:
+                w, h = im.size
+                cw = round(h * 0.66)
+                im = im.crop(((w - cw) // 2, 0, (w - cw) // 2 + cw, h))
+            im.save(path, 'WEBP', quality=70, method=6)
+        made += 1
 print('%d copies written, %d already there, %.1f MB in assets/img/_w; first picture of the home page: %d KB (was %d KB)' % (
     made, kept, total / 1048576, os.path.getsize(light) // 1024, os.path.getsize(hero) // 1024))
