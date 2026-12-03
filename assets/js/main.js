@@ -1297,9 +1297,45 @@
     });
   }
 
+  /* ---------- Arriving with a section in the address (/#contact, from another page): land on it ----------
+     The browser jumps to the section while the page is still short. The portfolio then takes its full height
+     (pinned, it slides sideways over several screens), the photo wall and the fonts arrive, and the page grows
+     above the section: the visitor was left in the middle of the page, far from the form. So the jump is made
+     again each time the page changes height, for a few seconds or until the visitor scrolls by hand. */
+  function landOnHash() {
+    var id = '';
+    try { id = decodeURIComponent((location.hash || '').slice(1)); } catch (e) {}
+    if (!id || id.indexOf('/') >= 0) return;            // #project/..., #service/... open their own panel
+    var target = doc.getElementById(id);
+    if (!target) return;
+    var on = true, watch = null, HANDS = ['wheel', 'touchstart', 'keydown', 'mousedown'];
+    function stop() {
+      if (!on) return;
+      on = false;
+      HANDS.forEach(function (e) { window.removeEventListener(e, stop); });
+      if (watch) watch.disconnect();
+    }
+    function land() {
+      if (!on) return;
+      var top = target.getBoundingClientRect().top;
+      if (Math.abs(top) < 2) return;
+      var was = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';               // at once: a smooth scroll would be cut short by the next one
+      window.scrollTo(0, Math.round(top + window.pageYOffset));
+      root.style.scrollBehavior = was;
+    }
+    HANDS.forEach(function (e) { window.addEventListener(e, stop, { passive: true }); });
+    land();
+    whenLoaded(land);
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(land);
+    if ('ResizeObserver' in window) { watch = new ResizeObserver(land); watch.observe(body); }
+    setTimeout(stop, 6000);
+  }
+
   /* ---------- Go ---------- */
   setLang(initial, false);
   measure();
   if (pj) pjSync();
   if (sv) svSync();
+  landOnHash();
 })();

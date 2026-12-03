@@ -3,13 +3,14 @@
    As a project card comes into view (and once its photo has loaded), a fine pixel grid lights up from the top down,
    the way an LED screen comes on, then fades and leaves the photo as it is. Once per card and per visit of the page.
    The cards: .pcard__ph on the site's pages, .card__media in the portfolio of the home page.
+   Not the photos of the blog: its cards are marked .pcard__ph--still, and its own pages do not load this file.
    Visitors who ask their device for less motion, or browsers without IntersectionObserver, see the photos at once:
    nothing is added to the page. The styles are in style.css ("LED wall"). */
 (function () {
   'use strict';
   if (!('IntersectionObserver' in window)) return;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var cards = document.querySelectorAll('.pcard__ph, .card__media');
+  var cards = document.querySelectorAll('.pcard__ph:not(.pcard__ph--still), .card__media');
   if (!cards.length) return;
 
   var SCAN = 1200, FADE = 950, GAP = 140, last = 0;

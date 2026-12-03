@@ -475,7 +475,7 @@ function sizeOf(src) {
   return [Math.round(v[2]), Math.round(v[3])];
 }
 
-function shell({ l, head, alt, main }) {
+function shell({ l, head, alt, main, led = true }) {   // led: the photos of the cards switch on like an LED wall (not on the blog)
   const w = W[l], t = T[l], other = l === 'fr' ? 'en' : 'fr';
   return `<!doctype html>
 <!-- Written by tools/site/build.mjs from assets/js/services.js, projects.js and i18n.js: change those, then run it again. -->
@@ -583,8 +583,7 @@ ${main}
 <script src="/assets/js/agent.js" defer></script>
 <script src="/assets/js/menu.js" defer></script>
 <script src="/assets/js/logo.js" defer></script>
-<script src="/assets/js/led.js" defer></script>
-<script>document.querySelectorAll('[data-year]').forEach(function (n) { n.textContent = new Date().getFullYear(); });</script>
+${led ? '<script src="/assets/js/led.js" defer></script>\n' : ''}<script>document.querySelectorAll('[data-year]').forEach(function (n) { n.textContent = new Date().getFullYear(); });</script>
 </body>
 </html>
 `;
@@ -624,7 +623,7 @@ const eventCard = (l, e) => `<a class="pcard" href="${U.event(l, e)}">
       <span class="pcard__in"><b>${esc(tr(e.name, l))}</b><span>${esc(tr(e.lede, l))}</span><small>${esc(EVENT_WORDS[l].card)}</small></span>
     </a>`;
 const guideCard = (l, g) => `<a class="pcard" href="${U.guide(l, g)}">
-      <span class="pcard__ph">${img(g.image, GUIDE_WORDS[l].cover(g.title[l].join(' ')), ' loading="lazy"', 'card')}</span>
+      <span class="pcard__ph pcard__ph--still">${img(g.image, GUIDE_WORDS[l].cover(g.title[l].join(' ')), ' loading="lazy"', 'card')}</span>
       <span class="pcard__in"><b>${esc(g.title[l].join(' '))}</b><span>${esc(tr(g.card, l))}</span><small><time datetime="${g.updated || g.date}">${esc(new Date((g.updated || g.date) + 'T12:00:00Z').toLocaleDateString(l === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }))}</time> · ${esc(GUIDE_WORDS[l].card)}</small></span>
     </a>`;
 
@@ -1184,9 +1183,9 @@ ${cta(l, gw.endTitle, gw.endText)}
 <nav class="pg__others" aria-label="${att(gw.name)}">
   <h2 class="pg__h">${esc(gw.name)}</h2>
   ${GUIDES.filter(o => o !== g).map(o => `<a href="${U.guide(l, o)}">${esc(o.title[l].join(' '))}</a>`).join('\n  ')}
-  <a href="${U.guides(l)}">${esc(gw.title.join(' '))}</a>
+  <a href="${U.guides(l)}">${esc(gw.all)}</a>
 </nav>`;
-    write(fileOf(alt[l]), shell({ l, head, alt, main }));
+    write(fileOf(alt[l]), shell({ l, head, alt, main, led: false }));
   }
 }
 
@@ -1198,12 +1197,11 @@ ${cta(l, gw.endTitle, gw.endText)}
     const w = W[l], gw = GUIDE_WORDS[l], trail = [[w.homeName, U.home(l)], [gw.name]];
     const head = seoHead({
       l, title: gw.seo[0], desc: gw.seo[1], alt, xdef: alt.fr, image: '/' + GUIDES[0].image[0], imageAlt: gw.cover(GUIDES[0].title[l].join(' ')),
-      data: [{ '@type': 'Blog', '@id': SITE + alt[l] + '#blog', name: 'benevents agency — ' + gw.title.join(' : '), description: gw.seo[1], url: SITE + alt[l], inLanguage: l, isPartOf: { '@id': SITE + '/#site' }, publisher: { '@id': ORG },
+      data: [{ '@type': 'Blog', '@id': SITE + alt[l] + '#blog', name: 'benevents agency — ' + gw.name + ' : ' + gw.title.join(' '), description: gw.seo[1], url: SITE + alt[l], inLanguage: l, isPartOf: { '@id': SITE + '/#site' }, publisher: { '@id': ORG },
         blogPost: NEWEST.map(g => ({ '@type': 'BlogPosting', headline: g.title[l].join(' '), url: SITE + U.guide(l, g), datePublished: g.date, dateModified: g.updated || g.date })) },
         { '@type': 'Organization', '@id': ORG, name: 'benevents agency', url: SITE + '/' }, crumbs(l, trail)]
     });
-    const main = `${crumbNav(l, trail)}
-<header class="pg__top">
+    const main = `<header class="pg__top">
   <p class="eyebrow"><i></i><span>${esc(gw.name)}</span></p>
   <h1 class="pg__title">${esc(gw.title[0])} <em>${esc(gw.title[1])}</em></h1>
   <p class="pg__lede">${esc(gw.lede)}</p>
@@ -1220,7 +1218,7 @@ ${cta(l, gw.endTitle, gw.endText)}
   </div>
 </section>
 ${cta(l, gw.endTitle, gw.endText)}`;
-    write(fileOf(alt[l]), shell({ l, head, alt, main }));
+    write(fileOf(alt[l]), shell({ l, head, alt, main, led: false }));
   }
 }
 

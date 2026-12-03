@@ -22,7 +22,7 @@
 export const GUIDE_WORDS = {
   en: {
     folder: '/blog/', index: '/blog', name: 'Blog', eyebrow: 'Blog', read: n => `${n} min read`, updated: 'Updated', written: 'Published',
-    title: ['Blog', 'ideas and advice for your events'],
+    title: ['Ideas and advice', 'for your events'], all: 'All the articles of the blog',
     lede: 'Practical answers to the questions our clients ask before an event in Morocco: the city, the venue, the programme and the technical side.',
     seo: ['Blog: Organising Corporate Events in Morocco | benevents agency', 'Practical advice to organise a corporate event in Morocco: seminars, the choice of the city and the venue, the programme and the technical side.'],
     contents: 'In this article', next: 'To go further', card: 'Read the article', by: 'benevents agency',
@@ -31,7 +31,7 @@ export const GUIDE_WORDS = {
   },
   fr: {
     folder: '/fr/blog/', index: '/fr/blog', name: 'Blog', eyebrow: 'Blog', read: n => `${n} min de lecture`, updated: 'Mis à jour', written: 'Publié',
-    title: ['Blog', 'idées et conseils pour vos événements'],
+    title: ['Idées et conseils', 'pour vos événements'], all: 'Tous les articles du blog',
     lede: 'Des réponses pratiques aux questions que nos clients posent avant un événement au Maroc : la ville, le lieu, le programme et la technique.',
     seo: ['Blog : organiser un événement d’entreprise au Maroc | benevents agency', 'Des conseils pratiques pour organiser un événement d’entreprise au Maroc : séminaires, choix de la ville et du lieu, programme et technique.'],
     contents: 'Dans cet article', next: 'Pour aller plus loin', card: 'Lire l’article', by: 'benevents agency',
