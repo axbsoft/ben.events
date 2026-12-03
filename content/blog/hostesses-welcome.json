@@ -200,6 +200,62 @@
       }
     ]
   },
+  "faq": {
+    "en": [
+      [
+        "What do hostesses do at a corporate event?",
+        "Hostesses and hosts run the welcome: the check-in and the badges at the welcome desk, guiding guests to the rooms, to their table at a seated dinner and to the transfers, looking after speakers and VIP guests, and the cloakroom until the last guest leaves."
+      ],
+      [
+        "What should an event registration form ask?",
+        "Only what will be used: the name as it should appear on the badge, the company and the job title, the type of guest, the sessions chosen and attendance at the dinner, dietary requirements and accessibility needs, and, for a stay, arrival and departure times."
+      ],
+      [
+        "How do you avoid a queue at the entrance of an event?",
+        "Open the welcome desk before the announced time, split the check-in by alphabetical order or by type of guest, plan a separate desk for speakers, VIP guests and the press, and print the badges in advance, sorted alphabetically. A code to scan speeds up the check-in."
+      ],
+      [
+        "What should be on an event badge?",
+        "The first name and the surname in large letters, the company below, and a colour for each type of guest, so that the team recognises a speaker or a VIP guest at a glance. Keep a printer and blank badges on site for last-minute registrations and typing errors."
+      ],
+      [
+        "How should hostesses be briefed before an event?",
+        "In writing, then on site before the doors open: the programme, the rooms and the times, the names and faces of the speakers and VIP guests, the answers to frequent questions, who to call for what, the venue’s safety instructions, and each person’s post. Then walk the route with the team, from the entrance to the rooms."
+      ]
+    ],
+    "fr": [
+      [
+        "Que font les hôtesses d’accueil lors d’un événement d’entreprise ?",
+        "Les hôtesses et les hôtes animent l’accueil : l’enregistrement et les badges à la banque d’accueil, l’orientation des invités vers les salles, vers leur table lors d’un dîner assis et vers les transferts, l’accompagnement des intervenants et des invités VIP, et le vestiaire jusqu’au départ du dernier invité."
+      ],
+      [
+        "Que demander dans un formulaire d’inscription à un événement ?",
+        "Seulement ce qui servira : le nom tel qu’il doit figurer sur le badge, la société et la fonction, le type d’invité, les sessions choisies et la présence au dîner, les régimes alimentaires et les besoins d’accessibilité, et, pour un séjour, les heures d’arrivée et de départ."
+      ],
+      [
+        "Comment éviter la file d’attente à l’entrée d’un événement ?",
+        "Ouvrez la banque d’accueil avant l’heure annoncée, répartissez l’enregistrement par ordre alphabétique ou par type d’invité, prévoyez un accueil séparé pour les intervenants, les invités VIP et la presse, et imprimez les badges à l’avance, classés par ordre alphabétique. Un code à scanner accélère l’enregistrement."
+      ],
+      [
+        "Que doit comporter un badge d’événement ?",
+        "Le prénom et le nom en grandes lettres, la société en dessous, et une couleur par type d’invité, pour que l’équipe reconnaisse d’un coup d’œil un intervenant ou un invité VIP. Gardez sur place une imprimante et des badges vierges pour les inscriptions de dernière minute et les fautes de frappe."
+      ],
+      [
+        "Comment briefer les hôtesses avant un événement ?",
+        "Par écrit, puis sur place avant l’ouverture des portes : le programme, les salles et les horaires, les noms et les visages des intervenants et des invités VIP, les réponses aux questions fréquentes, qui appeler pour quoi, les consignes de sécurité du lieu, et le poste de chacun. Parcourez ensuite le trajet avec l’équipe, de l’entrée jusqu’aux salles."
+      ]
+    ]
+  },
+  "cta": {
+    "en": [
+      "Looking for a team to welcome your guests?",
+      "Tell us the date, the venue and the number of guests: we will propose the welcome team and the registration that fit."
+    ],
+    "fr": [
+      "Vous cherchez une équipe pour accueillir vos invités ?",
+      "Donnez-nous la date, le lieu et le nombre d’invités : nous proposons l’équipe d’accueil et les inscriptions adaptées."
+    ]
+  },
   "related": {
     "events": [
       "convention",

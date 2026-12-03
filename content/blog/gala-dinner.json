@@ -198,6 +198,62 @@
       }
     ]
   },
+  "faq": {
+    "en": [
+      [
+        "How do you organise a gala dinner, step by step?",
+        "Start from the brief: why this evening, for whom, and what must happen on stage. Then draw the room plan, decide the stage and the screen, the light and the sound, write the running order with the caterer, prepare the awards, and rehearse once the room is ready."
+      ],
+      [
+        "Round tables or long tables for a gala dinner?",
+        "Round tables suit most dinners, because every table must see the stage. Long banquet tables create another mood, but make some guests turn round to face the stage."
+      ],
+      [
+        "What goes into the running order of a gala evening?",
+        "Minute by minute: the arrival, the seating, each speech, each course, each award and the moment the party starts. It is written with the caterer, so that the service and the stage do not get in each other’s way, and one version is shared by the venue, the caterer, the artists, the hostesses and the control desk."
+      ],
+      [
+        "How do you run an awards ceremony during a dinner?",
+        "For each award, prepare the winner’s name, how to pronounce it and their table, a hostess or host to guide them to the stage, the trophy ready backstage, the music, the light and the visual on the screen, and the spot for the photo. And an award is not handed over while the main course is being served."
+      ],
+      [
+        "Can the same room host the conference and the gala dinner?",
+        "Yes. At {MTA’s cycle meeting|project:mta-cycle-meeting} in Tangier, the gala dinner was served in the room that had hosted the plenary sessions the same day. Changing a room over in a few hours is possible, as long as there is a plan, a crew and a precise schedule."
+      ]
+    ],
+    "fr": [
+      [
+        "Comment organiser une soirée de gala, étape par étape ?",
+        "Partez du brief : pourquoi cette soirée, pour qui, et ce qui doit se passer sur scène. Dessinez ensuite le plan de salle, décidez de la scène et de l’écran, de la lumière et du son, écrivez le déroulé avec le traiteur, préparez les remises de prix, et répétez une fois la salle prête."
+      ],
+      [
+        "Tables rondes ou grandes tables pour un dîner de gala ?",
+        "Les tables rondes conviennent à la plupart des dîners, car chaque table doit voir la scène. Les grandes tables de banquet créent une autre ambiance, mais obligent une partie des invités à se retourner vers la scène."
+      ],
+      [
+        "Que contient le déroulé d’une soirée de gala ?",
+        "Minute par minute : l’arrivée, le placement, chaque prise de parole, chaque plat, chaque remise de prix et le moment où la fête commence. Il s’écrit avec le traiteur, pour que le service et la scène ne se gênent pas, et une seule version circule entre le lieu, le traiteur, les artistes, les hôtesses et la régie."
+      ],
+      [
+        "Comment réussir une remise de prix pendant un dîner ?",
+        "Pour chaque prix, préparez le nom du lauréat, sa prononciation et sa table, une hôtesse ou un hôte pour le guider jusqu’à la scène, le trophée prêt en coulisses, la musique, la lumière et le visuel à l’écran, et l’emplacement de la photo. Et on ne remet pas un prix pendant le service du plat principal."
+      ],
+      [
+        "La même salle peut-elle accueillir la plénière et le dîner de gala ?",
+        "Oui. Au {cycle meeting de MTA|project:mta-cycle-meeting}, à Tanger, le dîner de gala a été servi dans la salle qui avait accueilli les plénières le jour même. Transformer une salle en quelques heures est possible, à condition d’avoir un plan, une équipe et un horaire précis."
+      ]
+    ]
+  },
+  "cta": {
+    "en": [
+      "A gala dinner to prepare?",
+      "Tell us the date, the room and the number of guests: we will come back with first ideas for the room, the stage and the evening."
+    ],
+    "fr": [
+      "Une soirée de gala à préparer ?",
+      "Donnez-nous la date, la salle et le nombre d’invités : nous revenons vers vous avec de premières idées pour la salle, la scène et la soirée."
+    ]
+  },
   "related": {
     "events": [
       "gala",

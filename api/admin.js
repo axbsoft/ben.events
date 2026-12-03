@@ -242,6 +242,15 @@ function cleanArticle(v, ids) {
     }).filter(s => s.h && (s.p.length || s.list));
     if (!g.body[l].length) bad('The article needs at least one part, with a heading and some text, in each language.');
   }
+  // optional: the frequent questions (question, answer) and the words of the call to action half-way down (title, sentence)
+  const faq = {}, cta = {};
+  for (const l of ['en', 'fr']) {
+    faq[l] = (v.faq && Array.isArray(v.faq[l]) ? v.faq[l] : []).slice(0, 12).map(x => Array.isArray(x) ? [text(x[0], 200), text(x[1], 1500)] : ['', '']).filter(x => x[0] && x[1]);
+    const c = (v.cta && Array.isArray(v.cta[l]) ? v.cta[l] : []).map(x => text(x, 240));
+    if (c[0] && c[1]) cta[l] = [c[0], c[1]];
+  }
+  if (faq.en.length || faq.fr.length) g.faq = faq;
+  if (cta.en || cta.fr) g.cta = cta;
   const r = v.related || {};
   g.related = {};
   for (const k of ['events', 'services', 'cities', 'guides']) { const list = (Array.isArray(r[k]) ? r[k] : []).map(x => text(x, 80)).filter(x => SLUG.test(x) && (k !== 'guides' || (ids.includes(x) && x !== g.id))).slice(0, 8); if (list.length) g.related[k] = list; }

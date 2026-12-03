@@ -169,8 +169,25 @@
 .gd__body li:last-child { border-bottom: 1px solid var(--line); }
 .gd__body li::before { content: ""; position: absolute; left: 2px; top: 1.15em; width: 8px; height: 8px; border-radius: 50%; background: var(--c1); }
 .gd__body li:nth-child(4n + 2)::before { background: var(--c2); } .gd__body li:nth-child(4n + 3)::before { background: var(--c3); } .gd__body li:nth-child(4n)::before { background: var(--c4); }
-.gd__body a { color: var(--text); background: linear-gradient(var(--c1), var(--c1)) 0 100% / 100% 1px no-repeat; transition: color .3s; }
-.gd__body a:hover, .gd__body a:focus-visible { color: var(--c1); }
+.gd__body a:not(.btn) { color: var(--text); background: linear-gradient(var(--c1), var(--c1)) 0 100% / 100% 1px no-repeat; transition: color .3s; }
+.gd__body a:not(.btn):hover, .gd__body a:not(.btn):focus-visible { color: var(--c1); }
+/* half-way down an article: a call to action, in a card of its own */
+.gd__cta { position: relative; overflow: hidden; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 20px clamp(20px, 2.6vw, 36px); margin: clamp(38px, 4.4vw, 60px) 0; padding: clamp(22px, 2.4vw, 32px); border-radius: clamp(18px, 1.8vw, 26px); background: var(--card); border: 1px solid var(--line); }
+.gd__cta::before { content: ""; position: absolute; z-index: -1; inset: 0; background: radial-gradient(52% 90% at 0% 100%, rgba(233, 75, 91, .24), transparent 70%), radial-gradient(46% 90% at 100% 0%, rgba(0, 173, 176, .2), transparent 70%); }
+.gd__body .gd__cta-t { font-family: var(--display); font-weight: 500; letter-spacing: -.025em; line-height: 1.15; font-size: clamp(21px, 1.8vw, 27px); color: var(--text); text-wrap: balance; }
+.gd__body .gd__cta-d { margin-top: 8px; font-size: clamp(15.5px, 1.1vw, 17px); line-height: 1.55; color: rgba(246, 245, 241, .8); }
+.gd__cta-b { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+.gd__cta-b .btn { justify-content: center; white-space: nowrap; }
+.gd__body .gd__cta + section { margin-top: 0; }
+/* the frequent questions close the article */
+.gd__body section + .gd__faq { margin-top: clamp(50px, 6vw, 84px); }
+.gd__faq h2 { margin-bottom: 20px; }
+.gd__faq .pg__faq p { padding-bottom: 22px; }
+@media (max-width: 700px) {
+  .gd__cta { grid-template-columns: 1fr; }
+  .gd__cta-b { flex-direction: row; flex-wrap: wrap; }
+  .gd__cta-b .btn { flex: 1 1 auto; }
+}
 
 /* the page shown when an address does not exist */
 .lost { min-height: 100svh; display: grid; align-items: center; }

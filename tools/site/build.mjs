@@ -1139,6 +1139,20 @@ for (const g of GUIDES) {
     const all = body.flatMap(b => [b.h, ...b.p, ...(b.list || []), ...(b.after || [])]).map(plain);
     const minutes = Math.max(2, Math.round(words(all) / 220));
     const anchor = (b, i) => 'g' + (i + 1);
+    // the questions people ask about the subject (faq in the article's file), and a call to action half-way down
+    const faq = g.faq && Array.isArray(g.faq[l]) && g.faq[l].length ? g.faq[l] : null;
+    const mid = g.cta && Array.isArray(g.cta[l]) && g.cta[l][0] && g.cta[l][1] ? g.cta[l] : [gw.midTitle, gw.midText];
+    const half = body.length > 2 ? Math.ceil(body.length / 2) : 0;
+    const midCta = `<aside class="gd__cta" aria-label="${att(mid[0])}">
+      <div class="gd__cta-in">
+        <p class="gd__cta-t">${esc(mid[0])}</p>
+        <p class="gd__cta-d">${esc(mid[1])}</p>
+      </div>
+      <div class="gd__cta-b">
+        <a class="btn btn--sm" href="${U.at(l, '#contact')}"><span>${esc(w.talk)}</span></a>
+        <button class="btn btn--sm btn--ghost btn--book" type="button" data-book aria-haspopup="dialog"><span>${esc(T[l]['book.cta'])}</span></button>
+      </div>
+    </aside>`;
     const r = g.related || {};
     const leads = [...(r.events || []).map(id => eventCard(l, EVENTS.find(e => e.id === id))),
       ...(r.guides || []).map(id => guideCard(l, GUIDES.find(x => x.id === id))),
@@ -1148,7 +1162,8 @@ for (const g of GUIDES) {
       data: [{ '@type': 'BlogPosting', '@id': SITE + alt[l] + '#article', headline: full, description: g.seo.desc[l], url: SITE + alt[l], mainEntityOfPage: SITE + alt[l], inLanguage: l,
         image: { '@type': 'ImageObject', url: SITE + '/' + g.image[0], width: g.image[1], height: g.image[2] }, datePublished: g.date, dateModified: g.updated || g.date,
         wordCount: words(all), author: { '@id': ORG }, publisher: { '@id': ORG }, isPartOf: { '@id': SITE + U.guides(l) + '#blog' } },
-        { '@type': 'Organization', '@id': ORG, name: 'benevents agency', url: SITE + '/', logo: SITE + '/assets/img/logo.png' }, crumbs(l, trail)]
+        { '@type': 'Organization', '@id': ORG, name: 'benevents agency', url: SITE + '/', logo: SITE + '/assets/img/logo.png' }, crumbs(l, trail),
+        ...(faq ? [{ '@type': 'FAQPage', '@id': SITE + alt[l] + '#faq', inLanguage: l, mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) }] : [])]
     });
     const main = `${crumbNav(l, trail)}
 <header class="pg__head">
@@ -1164,22 +1179,28 @@ for (const g of GUIDES) {
   <nav class="gd__toc" aria-label="${att(gw.contents)}">
     <h2 class="pg__h">${esc(gw.contents)}</h2>
     <ol>
-      ${body.map((b, i) => `<li><a href="#${anchor(b, i)}">${esc(plain(b.h))}</a></li>`).join('\n      ')}
+      ${body.map((b, i) => `<li><a href="#${anchor(b, i)}">${esc(plain(b.h))}</a></li>`).join('\n      ')}${faq ? `\n      <li><a href="#faq">${esc(w.faq)}</a></li>` : ''}
     </ol>
   </nav>
   <article class="gd__body">
     ${body.map((b, i) => `<section id="${anchor(b, i)}">
       <h2>${rich(l, b.h)}</h2>${b.p.map(p => `\n      <p>${rich(l, p)}</p>`).join('')}${b.list ? `\n      <ul>\n        ${b.list.map(x => `<li>${rich(l, x)}</li>`).join('\n        ')}\n      </ul>` : ''}${(b.after || []).map(p => `\n      <p>${rich(l, p)}</p>`).join('')}
-    </section>`).join('\n    ')}
+    </section>${i === half - 1 ? '\n    ' + midCta : ''}`).join('\n    ')}${faq ? `
+    <section class="gd__faq" id="faq">
+      <h2>${esc(w.faq)}</h2>
+      <div class="pg__faq">
+        ${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${rich(l, a)}</p></details>`).join('\n        ')}
+      </div>
+    </section>` : ''}
   </article>
-</div>${leads.length ? `
+</div>
+${cta(l, gw.endTitle, gw.endText)}${leads.length ? `
 <section class="pg__sec">
   <h2 class="pg__h2">${esc(gw.next)}</h2>
   <div class="pcards">
     ${leads.join('\n    ')}
   </div>
 </section>` : ''}
-${cta(l, gw.endTitle, gw.endText)}
 <nav class="pg__others" aria-label="${att(gw.name)}">
   <h2 class="pg__h">${esc(gw.name)}</h2>
   ${GUIDES.filter(o => o !== g).map(o => `<a href="${U.guide(l, o)}">${esc(o.title[l].join(' '))}</a>`).join('\n  ')}

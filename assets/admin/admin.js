@@ -467,6 +467,35 @@
     return { el: box, get: function () { return parts.map(function (s) { return { h: s.h.trim(), p: parasOf(s.p), list: linesOf(s.list), after: parasOf(s.after) }; }).filter(function (s) { return s.h && (s.p.length || s.list.length); }); } };
   }
 
+  // the frequent questions of an article: each one in English and in French, side by side
+  function faqEditor(faq) {
+    faq = faq || {};
+    var en = faq.en || [], fr = faq.fr || [], items = [];
+    for (var k = 0; k < Math.max(en.length, fr.length); k++) items.push({ qe: (en[k] || [])[0] || '', ae: (en[k] || [])[1] || '', qf: (fr[k] || [])[0] || '', af: (fr[k] || [])[1] || '' });
+    var box = h('div', { class: 'parts' });
+    var draw = function () {
+      box.textContent = '';
+      items.forEach(function (s, i) {
+        var bind = function (el, key) { el.addEventListener('input', function () { s[key] = el.value; }); return el; };
+        var cell = function (l, name, el) { return h('label', { class: 'field' }, h('span', null, lang(l), name), el); };
+        box.appendChild(h('div', { class: 'part' },
+          h('div', { class: 'part__top' }, h('b', { text: 'Question ' + (i + 1) }),
+            h('button', { type: 'button', text: '↑', 'aria-label': 'Move up', disabled: i === 0, onclick: function () { items.splice(i - 1, 0, items.splice(i, 1)[0]); S.dirty = true; draw(); } }),
+            h('button', { type: 'button', text: '↓', 'aria-label': 'Move down', disabled: i === items.length - 1, onclick: function () { items.splice(i + 1, 0, items.splice(i, 1)[0]); S.dirty = true; draw(); } }),
+            h('button', { type: 'button', text: 'Remove', onclick: function () { if (confirm('Remove this question?')) { items.splice(i, 1); S.dirty = true; draw(); } } })),
+          h('div', { class: 'grid' },
+            cell('en', 'Question', bind(textIn(s.qe), 'qe')), cell('fr', 'Question', bind(textIn(s.qf), 'qf')),
+            cell('en', 'Answer', bind(area(s.ae), 'ae')), cell('fr', 'Answer', bind(area(s.af), 'af')))));
+      });
+      box.appendChild(h('button', { class: 'btn btn--ghost btn--sm', type: 'button', text: '+ Add a question', onclick: function () { items.push({ qe: '', ae: '', qf: '', af: '' }); draw(); } }));
+    };
+    draw();
+    return { el: box, get: function () {
+      var one = function (q, a) { return items.map(function (s) { return [s[q].trim(), s[a].replace(/\s*\n\s*/g, ' ').trim()]; }).filter(function (x) { return x[0] && x[1]; }); };
+      return { en: one('qe', 'ae'), fr: one('qf', 'af') };
+    } };
+  }
+
   function editArticle(g) {
     var isNew = !g;
     g = g ? clone(g) : { id: '', slug: { en: '', fr: '' }, date: today(), title: { en: ['', ''], fr: ['', ''] }, short: { en: '', fr: '' }, card: { en: '', fr: '' }, lede: { en: '', fr: '' }, seo: { title: { en: '', fr: '' }, desc: { en: '', fr: '' } }, body: { en: [], fr: [] }, related: {}, draft: true };
@@ -484,6 +513,9 @@
     var short = pair('Short name for menus', g.short, { max: 32 }), card = pair('Card sentence', g.card, { area: true, max: 160 }), lede = pair('Introduction', g.lede, { area: true, max: 260 });
     var seoT = pair('Title in Google', g.seo.title, { max: 65, note: 'empty: made from the title' }), seoD = pair('Description in Google', g.seo.desc, { area: true, max: 160, note: 'empty: made from the introduction' });
     var bodies = { en: partsEditor(g.body.en), fr: partsEditor(g.body.fr) }, shown = 'en';
+    var faqEd = faqEditor(g.faq), gc = g.cta || {};
+    var ctaT = pair('Title', { en: (gc.en || [])[0], fr: (gc.fr || [])[0] }, { max: 60, ph: { en: 'Planning a seminar in Morocco?', fr: 'Un séminaire au Maroc en préparation ?' } });
+    var ctaD = pair('Sentence', { en: (gc.en || [])[1], fr: (gc.fr || [])[1] }, { area: true, max: 170 });
     var bodyBox = h('div');
     var langBtns = ['en', 'fr'].map(function (l) { return h('button', { type: 'button', 'aria-pressed': String(l === shown), text: l === 'en' ? 'English' : 'Français', onclick: function () { shown = l; langBtns.forEach(function (b, k) { b.setAttribute('aria-pressed', String(['en', 'fr'][k] === l)); }); bodyBox.textContent = ''; bodyBox.appendChild(bodies[l].el); } }); });
     bodyBox.appendChild(bodies.en.el);
@@ -520,6 +552,12 @@
       h('section', { class: 'box' }, h('h2', { text: 'The article' }),
         h('p', { class: 'hint' }, 'To link to a page of the site, write {words|kind:name}, for example {our CUPRA open day|project:cupra-open-day} or {gala evenings|event:gala}. Kinds: project, event, service, city, guide.'),
         h('div', { class: 'tabs2' }, langBtns), bodyBox),
+      h('section', { class: 'box' }, h('h2', { text: 'Call to action in the middle' }),
+        h('p', { class: 'hint', text: 'A short invitation shown half-way down the article, with the button to contact us. Empty: the usual words. The article also ends with a call to action.' }),
+        h('div', { class: 'grid' }, ctaT.el, ctaD.el)),
+      h('section', { class: 'box' }, h('h2', { text: 'Frequent questions' }),
+        h('p', { class: 'hint', text: 'The questions people ask about this subject on Google, YouTube or Reddit, each with a short answer taken from the article. They show at the end of the article and are given to search engines. No prices. Links work as in the article: {words|kind:name}.' }),
+        faqEd.el),
       h('section', { class: 'box' }, h('h2', { text: 'In Google' }), h('div', { class: 'grid' }, seoT.el, seoD.el)),
       h('section', { class: 'box' }, h('h2', { text: 'To go further' }), h('p', { class: 'hint', text: 'The pages shown at the end of the article.' }), h('div', { class: 'grid' }, rEvents.el, rServices.el, rCities.el, rGuides.el)),
       !isNew ? h('section', { class: 'box' }, h('h2', { text: 'Remove' }),
@@ -559,7 +597,8 @@
           id: id, draft: draft.checked, slug: { en: slugEn.value.trim(), fr: slugFr.value.trim() }, date: date.value || today(), updated: updated.value || '',
           image: [image.path, image.w, image.h], title: { en: [a.en, b.en], fr: [a.fr, b.fr] }, short: short.get(), card: card.get(), lede: ld,
           seo: { title: { en: st.en || (a.en + ' ' + b.en + ' | benevents agency'), fr: st.fr || (a.fr + ' ' + b.fr + ' | benevents agency') }, desc: { en: sd.en || cut(ld.en, 158), fr: sd.fr || cut(ld.fr, 158) } },
-          body: body, related: { events: rEvents.get(), services: rServices.get(), cities: rCities.get(), guides: rGuides.get() }
+          body: body, faq: faqEd.get(), cta: { en: [ctaT.get().en, ctaD.get().en], fr: [ctaT.get().fr, ctaD.get().fr] },
+          related: { events: rEvents.get(), services: rServices.get(), cities: rCities.get(), guides: rGuides.get() }
         };
         return call('saveArticle', { article: article, files: sent, isNew: isNew });
       }).then(function (r) {

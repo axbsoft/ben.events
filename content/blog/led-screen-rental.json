@@ -170,6 +170,62 @@
       }
     ]
   },
+  "faq": {
+    "en": [
+      [
+        "What pixel pitch do I need for my event?",
+        "The front row decides. A common rule of thumb: the minimum comfortable viewing distance, in metres, is roughly equal to the pitch, in millimetres. A screen with a 3 mm pitch is comfortable to watch from about 3 metres. There is no point choosing a pitch finer than the room needs."
+      ],
+      [
+        "How big should the LED screen be?",
+        "The back row decides the size: the content must be readable from the last seats. In a long room, side screens bring the image closer to the back rows. A wall is built from modules, so its size goes up in steps."
+      ],
+      [
+        "Can an indoor LED screen be used outdoors?",
+        "No, not even for one evening. Outdoors, the screen must be much brighter to stay visible in daylight, and must withstand rain, dust and wind: its modules have a suitable protection rating, and its structure is designed for the wind load."
+      ],
+      [
+        "What resolution should the content for an LED wall have?",
+        "Divide the width and the height of the wall by its pitch: a wall 6 metres wide with a 3 mm pitch shows 2,000 pixels across. Give the speakers and the designers that exact resolution early, with a slide template: a wall wider than a 16:9 slide leaves empty bands, or a stretched image, if the content was not made for it."
+      ],
+      [
+        "How much power does an LED wall need?",
+        "The larger and brighter the wall, and the lighter the image, the more power it draws. Ask the venue how much power is available at the exact spot where the stage will stand, and plan a dedicated supply for the screen, separate from the sound. Outdoors, a generator is often needed."
+      ]
+    ],
+    "fr": [
+      [
+        "Quel pitch choisir pour mon événement ?",
+        "C’est le premier rang qui décide. Une règle courante : la distance minimale de vision confortable, en mètres, est à peu près égale au pitch, en millimètres. Un écran au pitch de 3 mm se regarde confortablement à partir de 3 mètres environ. Inutile de choisir un pitch plus fin que ce que la salle demande."
+      ],
+      [
+        "Quelle taille d’écran LED faut-il prévoir ?",
+        "C’est le dernier rang qui décide de la taille : les contenus doivent rester lisibles depuis les dernières places. Dans une salle longue, des écrans latéraux rapprochent l’image des derniers rangs. Un mur se construit par modules : sa taille avance donc par paliers."
+      ],
+      [
+        "Peut-on utiliser un écran LED d’intérieur en extérieur ?",
+        "Non, même pour une soirée. En extérieur, l’écran doit être beaucoup plus lumineux pour rester visible en plein jour, et résister à la pluie, à la poussière et au vent : ses modules ont un indice de protection adapté, et sa structure est calculée pour la prise au vent."
+      ],
+      [
+        "Quelle résolution pour les contenus d’un mur LED ?",
+        "Divisez la largeur et la hauteur du mur par son pitch : un mur de 6 mètres de large au pitch de 3 mm affiche 2 000 pixels de large. Donnez tôt cette résolution exacte aux intervenants et aux graphistes, avec un modèle de slide : un mur plus large qu’une slide en 16:9 laisse des bandes vides, ou une image étirée, si les contenus n’ont pas été faits pour lui."
+      ],
+      [
+        "Quelle puissance électrique pour un mur LED ?",
+        "Plus le mur est grand et lumineux, et plus l’image est claire, plus il consomme. Demandez au lieu la puissance disponible à l’endroit exact où se tiendra la scène, et prévoyez une alimentation dédiée à l’écran, séparée de celle du son. En extérieur, un groupe électrogène est souvent nécessaire."
+      ]
+    ]
+  },
+  "cta": {
+    "en": [
+      "Looking for an LED wall for your event?",
+      "Give us the room, the audience and the date: we will propose the size, the pitch and the shape that fit."
+    ],
+    "fr": [
+      "Vous cherchez un mur LED pour votre événement ?",
+      "Donnez-nous la salle, le public et la date : nous proposons la taille, le pitch et le format adaptés."
+    ]
+  },
   "related": {
     "events": [
       "convention",

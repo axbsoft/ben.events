@@ -154,6 +154,62 @@
       }
     ]
   },
+  "faq": {
+    "en": [
+      [
+        "Which city in Morocco is best for a corporate event?",
+        "It depends on the guests, the kind of event and the season. In short: Casablanca when guests fly in from several countries, Rabat for an official event with protocol and several languages, Marrakech for a stay with an evening to remember, and Tangier to bring together teams from the north and from the Casablanca–Rabat axis."
+      ],
+      [
+        "Casablanca or Marrakech for a convention?",
+        "Casablanca is where most working events with a public side take place: it has the country’s main airport and the rooms for large events. An event in Marrakech is usually a stay, with plenary sessions by day and an evening that people will talk about. The choice follows what the event must achieve."
+      ],
+      [
+        "Is Tangier a good city for a seminar?",
+        "Yes. Tangier is linked to Casablanca and Rabat by the Al Boraq high-speed train, and its hotels can host a seminar of several days, with sessions by day and a gala by night. We produced {MTA’s cycle meeting|project:mta-cycle-meeting} there, at the Fairmont Tazi Palace."
+      ],
+      [
+        "What is the best season for an event in Marrakech?",
+        "Spring and autumn are the most pleasant seasons. In summer, outdoor evenings start late and daytime sessions stay indoors. An outdoor setting also needs its own power supply, respect for sound limits and a plan B for wind or rain."
+      ],
+      [
+        "Can one agency produce an event in any Moroccan city?",
+        "Yes. Wherever you choose, the technical team, the stage and the control desk travel with us: we work all over Morocco."
+      ]
+    ],
+    "fr": [
+      [
+        "Quelle ville du Maroc choisir pour un événement d’entreprise ?",
+        "Tout dépend des invités, du type d’événement et de la saison. En bref : Casablanca quand les invités arrivent en avion de plusieurs pays, Rabat pour un événement officiel, avec protocole et plusieurs langues, Marrakech pour un séjour avec une soirée mémorable, et Tanger pour réunir les équipes du nord et celles de l’axe Casablanca–Rabat."
+      ],
+      [
+        "Casablanca ou Marrakech pour une convention ?",
+        "Casablanca accueille la plupart des événements de travail qui ont une part publique : elle a le principal aéroport du pays et les salles des grands événements. Un événement à Marrakech est le plus souvent un séjour, avec des plénières le jour et une soirée dont on parlera. Le choix découle de ce que l’événement doit accomplir."
+      ],
+      [
+        "Tanger est-elle une bonne ville pour un séminaire ?",
+        "Oui. Tanger est reliée à Casablanca et Rabat par la ligne à grande vitesse Al Boraq, et ses hôtels peuvent accueillir un séminaire de plusieurs jours, avec des sessions le jour et un gala le soir. Nous y avons produit le {cycle meeting de MTA|project:mta-cycle-meeting}, au Fairmont Tazi Palace."
+      ],
+      [
+        "Quelle est la meilleure saison pour un événement à Marrakech ?",
+        "Le printemps et l’automne sont les saisons les plus agréables. En été, les soirées en plein air commencent tard et les sessions de la journée restent en intérieur. Un décor en extérieur demande aussi sa propre alimentation électrique, le respect des limites sonores et un plan B en cas de vent ou de pluie."
+      ],
+      [
+        "Une même agence peut-elle produire un événement dans toutes les villes du Maroc ?",
+        "Oui. Quelle que soit la ville, l’équipe technique, la scène et la régie voyagent avec nous : nous travaillons partout au Maroc."
+      ]
+    ]
+  },
+  "cta": {
+    "en": [
+      "Not sure which city fits your event?",
+      "Tell us who travels, the kind of event and the season: we will tell you where we would hold it, and why."
+    ],
+    "fr": [
+      "Vous hésitez entre plusieurs villes ?",
+      "Dites-nous qui se déplace, le type d’événement et la saison : nous vous dirons où nous l’organiserions, et pourquoi."
+    ]
+  },
   "related": {
     "cities": [
       "casablanca",

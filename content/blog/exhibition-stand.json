@@ -212,6 +212,62 @@
       }
     ]
   },
+  "faq": {
+    "en": [
+      [
+        "What should the brief for an exhibition stand include?",
+        "The show, its dates, the hall and the stand number; the surface and the type of space; the objective and the main messages; the products to display, with their dimensions and weight; how many people will work on the stand and the meetings to hold; the screens and demonstrations; storage; the budget, and whether the stand must be used again. Attach the floor plan of the hall."
+      ],
+      [
+        "Made-to-measure or modular stand: which to choose?",
+        "A made-to-measure stand, built in a workshop, allows any shape and any finish. A modular stand, with an aluminium structure and tension-fabric walls, is lighter, quicker to set up, and reusable from one show to the next. The two can be combined: a modular structure for the walls, and made-to-measure pieces for the counter or the display case."
+      ],
+      [
+        "What rules must an exhibition stand follow?",
+        "Those of the organiser, gathered in its exhibitor manual: the maximum height, the sides that must stay open, the requirements for materials, the electrical connection to order, the plans to submit for approval, and the set-up and take-down times. Read it as soon as the space is booked."
+      ],
+      [
+        "How do you make a stand catch the eye from the aisle?",
+        "What is seen from afar is what is high up: the logo and a short sentence, placed above the visitors’ heads. The light in an exhibition hall is often flat: spotlights on the products, a backlit wall or an illuminated logo make the stand stand out. And keep the entrance clear, to invite visitors in."
+      ],
+      [
+        "Can a stand be used again at other shows?",
+        "Yes. A modular stand is reusable from one show to the next, and after the take-down what will be used again is packed and stored for the next show. Say so in the brief: it changes the design."
+      ]
+    ],
+    "fr": [
+      [
+        "Que doit contenir le brief d’un stand d’exposition ?",
+        "Le salon, ses dates, le hall et le numéro du stand ; la surface et le type d’emplacement ; l’objectif et les messages principaux ; les produits à exposer, avec leurs dimensions et leur poids ; le nombre de personnes sur le stand et les rendez-vous à tenir ; les écrans et les démonstrations ; le rangement ; le budget, et si le stand doit resservir. Joignez le plan du hall."
+      ],
+      [
+        "Stand sur mesure ou modulaire : que choisir ?",
+        "Un stand sur mesure, construit en atelier, permet toutes les formes et toutes les finitions. Un stand modulaire, avec une structure en aluminium et des murs en textile tendu, est plus léger, plus rapide à monter, et réutilisable d’un salon à l’autre. Les deux se combinent : une structure modulaire pour les murs, et des éléments sur mesure pour le comptoir ou la vitrine."
+      ],
+      [
+        "Quelles règles un stand d’exposition doit-il respecter ?",
+        "Celles de l’organisateur, réunies dans son guide de l’exposant : la hauteur maximale, les côtés qui doivent rester ouverts, les exigences sur les matériaux, le branchement électrique à commander, les plans à soumettre pour validation, et les horaires de montage et de démontage. Lisez-le dès la réservation de l’emplacement."
+      ],
+      [
+        "Comment rendre un stand visible depuis l’allée ?",
+        "Ce qui se voit de loin est ce qui est en hauteur : le logo et une phrase courte, placés au-dessus de la tête des visiteurs. La lumière d’un hall d’exposition est souvent plate : des projecteurs sur les produits, un mur rétroéclairé ou un logo lumineux font ressortir le stand. Et gardez l’entrée dégagée, pour inviter les visiteurs à entrer."
+      ],
+      [
+        "Un stand peut-il resservir sur d’autres salons ?",
+        "Oui. Un stand modulaire est réutilisable d’un salon à l’autre, et après le démontage, ce qui resservira est emballé et stocké pour le salon suivant. Dites-le dans le brief : cela change la conception."
+      ]
+    ]
+  },
+  "cta": {
+    "en": [
+      "A stand to design for your next show?",
+      "Send us the show, the surface and the floor plan of the hall: we will come back with first ideas."
+    ],
+    "fr": [
+      "Un stand à concevoir pour votre prochain salon ?",
+      "Envoyez-nous le salon, la surface et le plan du hall : nous revenons vers vous avec de premières idées."
+    ]
+  },
   "related": {
     "events": [
       "launch",

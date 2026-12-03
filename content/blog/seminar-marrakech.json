@@ -176,6 +176,62 @@
       }
     ]
   },
+  "faq": {
+    "en": [
+      [
+        "What is the best time of year for a seminar in Marrakech?",
+        "Spring and autumn are the most pleasant seasons, and so the most sought-after: good hotels are booked early. In summer the days are hot, so sessions stay indoors and outdoor evenings start late. Winter days are mild but the evenings are cool: an evening outdoors then needs heating, or a fallback indoors."
+      ],
+      [
+        "What should I check in the calendar before fixing the dates?",
+        "Public holidays, Ramadan, whose date moves earlier every year, and the large events that fill the city: they change the availability of hotels and the rhythm of the days. Once the date is fixed, book the bedrooms and the meeting rooms together."
+      ],
+      [
+        "One hotel, or several venues?",
+        "For a large group, a large hotel that brings together bedrooms, plenary room, workshop rooms, restaurants and gardens is the simplest choice. Riads and guesthouses have more character, but smaller spaces and sometimes narrow access for equipment. Gardens, terraces and the Agafay desert usually host the evening rather than the working sessions."
+      ],
+      [
+        "How do guests travel to a seminar in Marrakech?",
+        "Marrakech has direct flights from many European cities, and Marrakech-Menara airport is close to the city centre. Keep the list of flights up to date to group the transfers, have someone at the airport with a sign bearing the name of the event, and set up a welcome desk at the hotel."
+      ],
+      [
+        "Can the dinner take place outdoors or in the Agafay desert?",
+        "Yes, with preparation. Outdoors, the set-up needs its own power supply, the sound limits of the venue and the neighbourhood must be respected, and there must be a plan B for wind, rain or cold. Plan realistic transfers if a moment takes place outside the hotel."
+      ]
+    ],
+    "fr": [
+      [
+        "Quelle est la meilleure période pour un séminaire à Marrakech ?",
+        "Le printemps et l’automne sont les saisons les plus agréables, donc les plus demandées : les bons hôtels se réservent tôt. En été, les journées sont chaudes : les sessions restent en intérieur et les soirées en plein air commencent tard. En hiver, les journées sont douces mais les soirées fraîches : une soirée en extérieur demande alors du chauffage, ou un repli à l’intérieur."
+      ],
+      [
+        "Que regarder dans le calendrier avant de fixer les dates ?",
+        "Les jours fériés, le Ramadan, dont la date avance chaque année, et les grands événements qui remplissent la ville : ils changent la disponibilité des hôtels et le rythme des journées. Une fois la date fixée, réservez les chambres et les salles de réunion ensemble."
+      ],
+      [
+        "Un seul hôtel, ou plusieurs lieux ?",
+        "Pour un grand groupe, un grand hôtel qui réunit chambres, plénière, salles d’ateliers, restaurants et jardins est le choix le plus simple. Les riads et maisons d’hôtes ont plus de caractère, mais des espaces plus petits et parfois un accès étroit pour le matériel. Les jardins, les terrasses et le désert d’Agafay accueillent plutôt la soirée que les sessions de travail."
+      ],
+      [
+        "Comment les invités se rendent-ils à un séminaire à Marrakech ?",
+        "Marrakech a des vols directs depuis de nombreuses villes européennes, et l’aéroport de Marrakech-Ménara est proche du centre-ville. Tenez la liste des vols à jour pour regrouper les transferts, prévoyez quelqu’un à l’aéroport avec une pancarte au nom de l’événement, et une banque d’accueil à l’hôtel."
+      ],
+      [
+        "Le dîner peut-il avoir lieu en plein air ou dans le désert d’Agafay ?",
+        "Oui, avec de la préparation. En extérieur, le dispositif demande sa propre alimentation électrique, les limites sonores du lieu et du voisinage doivent être respectées, et il faut un plan B en cas de vent, de pluie ou de froid. Prévoyez des transferts réalistes si un moment se tient hors de l’hôtel."
+      ]
+    ]
+  },
+  "cta": {
+    "en": [
+      "A seminar in Marrakech in preparation?",
+      "Tell us the dates, the number of guests and the kind of evening you have in mind: we will come back with first ideas."
+    ],
+    "fr": [
+      "Un séminaire à Marrakech en préparation ?",
+      "Donnez-nous les dates, le nombre de participants et le type de soirée que vous imaginez : nous revenons vers vous avec de premières idées."
+    ]
+  },
   "related": {
     "events": [
       "seminar",

@@ -220,6 +220,62 @@
       }
     ]
   },
+  "faq": {
+    "en": [
+      [
+        "Where do I start when organising a corporate seminar?",
+        "With the objective, written in one sentence: share a strategy, launch a plan for the year, train a team, thank it, or bring two teams together. The city, the venue, the programme and the technical set-up all follow from that sentence."
+      ],
+      [
+        "Which city in Morocco is best for a corporate seminar?",
+        "It depends on who travels. Casablanca suits guests who fly in from several countries, Rabat is about an hour from Casablanca by train, Tangier is linked to both by the Al Boraq high-speed train, and Marrakech turns a seminar into a stay. Our {guide to choosing the city|guide:choose-the-city} compares them."
+      ],
+      [
+        "How far in advance should a seminar be planned?",
+        "As soon as the date can be fixed. The best rooms go first: once the date is set, the choice of venues is wider and the budget easier to hold."
+      ],
+      [
+        "What should I check when visiting a venue for a seminar?",
+        "Visit with the programme in hand. Check that the plenary room holds everyone in the layout you need, that the ceiling is high enough for a stage, an LED wall and lighting, that workshop rooms and a space for breaks are close by, when the technical team can get in to set up, and whether there is enough power where the stage will stand."
+      ],
+      [
+        "What technical equipment does a seminar need?",
+        "A screen that can be read from the back row, clear sound in every seat, and a stage lit for the audience and for the cameras. Plan one microphone per speaker and handheld microphones for the questions. If the seminar is filmed or broadcast, the cameras and the direction are decided at the same time as the stage."
+      ]
+    ],
+    "fr": [
+      [
+        "Par où commencer pour organiser un séminaire d’entreprise ?",
+        "Par l’objectif, écrit en une phrase : partager une stratégie, lancer le plan de l’année, former une équipe, la remercier ou réunir deux équipes. La ville, le lieu, le programme et la technique découlent de cette phrase."
+      ],
+      [
+        "Quelle ville choisir au Maroc pour un séminaire d’entreprise ?",
+        "Tout dépend de qui se déplace. Casablanca convient aux invités qui arrivent en avion de plusieurs pays, Rabat est à environ une heure de Casablanca en train, Tanger est reliée aux deux par la ligne à grande vitesse Al Boraq, et Marrakech transforme le séminaire en séjour. Notre {guide pour choisir la ville|guide:choose-the-city} les compare."
+      ],
+      [
+        "Combien de temps à l’avance faut-il préparer un séminaire ?",
+        "Dès que la date peut être fixée. Les meilleures salles partent en premier : une fois la date arrêtée, le choix de lieux est plus large et le budget plus facile à tenir."
+      ],
+      [
+        "Que vérifier lors de la visite d’un lieu de séminaire ?",
+        "Visitez avec le programme en main. Vérifiez que la plénière accueille tout le monde dans la disposition voulue, que la hauteur sous plafond permet une scène, un mur LED et de la lumière, que les salles d’ateliers et l’espace de pause sont proches, à quelle heure l’équipe technique peut entrer pour le montage, et si la puissance électrique suffit là où se tiendra la scène."
+      ],
+      [
+        "De quel matériel technique un séminaire a-t-il besoin ?",
+        "D’un écran lisible depuis le dernier rang, d’un son clair à chaque place et d’une scène éclairée pour le public et pour les caméras. Prévoyez un micro par intervenant et des micros main pour les questions. Si le séminaire est filmé ou retransmis, les caméras et la réalisation se décident en même temps que la scène."
+      ]
+    ]
+  },
+  "cta": {
+    "en": [
+      "Planning a seminar in Morocco?",
+      "Tell us the objective, the dates and the number of guests: we will come back with first ideas for the venue and the programme."
+    ],
+    "fr": [
+      "Un séminaire au Maroc en préparation ?",
+      "Donnez-nous l’objectif, les dates et le nombre de participants : nous revenons vers vous avec de premières idées de lieu et de programme."
+    ]
+  },
   "related": {
     "events": [
       "seminar",

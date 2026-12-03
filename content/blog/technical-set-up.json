@@ -168,6 +168,62 @@
       }
     ]
   },
+  "faq": {
+    "en": [
+      [
+        "LED wall or projector: which is better for a corporate event?",
+        "For most corporate events today, the LED wall. It gives its own light, stays bright in a lit room, and can be any size or shape. A projector needs a dark room and a clear line between the lens and the screen."
+      ],
+      [
+        "What does the pixel pitch of an LED wall mean?",
+        "It is the distance between two lights of the wall, in millimetres. The smaller it is, the closer the audience can sit without seeing the dots. Our {guide to LED screen rental|guide:led-screen-rental} explains how to choose it."
+      ],
+      [
+        "How many microphones does a conference need?",
+        "One per speaker, headset or lavalier for those who move, plus handheld microphones for questions from the room, and someone at the desk to follow every voice."
+      ],
+      [
+        "Can an event be filmed and broadcast live?",
+        "Yes, if it is decided at the same time as the stage: where the cameras stand, how the stage is lit for them, and who directs. Several cameras and a live director give a film that can be shown on the screens in the room, broadcast to people who could not come, and kept for afterwards."
+      ],
+      [
+        "What should I ask a technical supplier before booking?",
+        "Who will be at the control desk on the day, and whether they have seen the running order. What happens if a computer, a microphone or a screen fails. How long the set-up takes and when it can start. How much power it needs. Who makes the content for the screens. And whether a rehearsal with the speakers is planned."
+      ]
+    ],
+    "fr": [
+      [
+        "Mur LED ou vidéoprojecteur : que choisir pour un événement d’entreprise ?",
+        "Pour la plupart des événements d’entreprise aujourd’hui, le mur LED. Il produit sa propre lumière, reste lumineux dans une salle éclairée, et prend la taille et la forme voulues. Un vidéoprojecteur demande une salle sombre et un axe dégagé entre l’objectif et l’écran."
+      ],
+      [
+        "Que signifie le pitch d’un mur LED ?",
+        "C’est la distance entre deux points lumineux du mur, en millimètres. Plus il est petit, plus le public peut s’asseoir près sans voir les points. Notre {guide de la location d’écran LED|guide:led-screen-rental} explique comment le choisir."
+      ],
+      [
+        "Combien de micros faut-il pour une conférence ?",
+        "Un par intervenant, serre-tête ou cravate pour ceux qui bougent, des micros main pour les questions de la salle, et quelqu’un à la console pour suivre chaque voix."
+      ],
+      [
+        "Peut-on filmer un événement et le retransmettre en direct ?",
+        "Oui, si cela se décide en même temps que la scène : où se placent les caméras, comment la scène est éclairée pour elles, et qui réalise. Plusieurs caméras et un réalisateur en direct donnent un film que l’on peut montrer sur les écrans de la salle, retransmettre à ceux qui n’ont pas pu venir, et garder ensuite."
+      ],
+      [
+        "Quelles questions poser à un prestataire technique avant de réserver ?",
+        "Qui sera en régie le jour J, et a-t-il vu le déroulé. Que se passe-t-il si un ordinateur, un micro ou un écran tombe en panne. Combien de temps dure le montage, et quand peut-il commencer. De quelle puissance électrique a-t-il besoin. Qui prépare les contenus des écrans. Et si une répétition avec les intervenants est prévue."
+      ]
+    ]
+  },
+  "cta": {
+    "en": [
+      "Looking for a team for the technical side?",
+      "Send us the room, the audience and the programme: we will propose the screen, the sound and the light that fit them."
+    ],
+    "fr": [
+      "Vous cherchez une équipe pour la technique ?",
+      "Envoyez-nous la salle, le public et le programme : nous proposons l’écran, le son et la lumière qui leur conviennent."
+    ]
+  },
   "related": {
     "services": [
       "production",

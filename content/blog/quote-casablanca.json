@@ -246,6 +246,62 @@
       }
     ]
   },
+  "faq": {
+    "en": [
+      [
+        "How much does a corporate event cost in Casablanca?",
+        "There is no catalogue price: it depends on what the event must achieve. A quote is built line by line from the number of guests, the venue, the length, the stage and the technical side, the set-up days, printing, the welcome team and the timing. A precise brief gets a precise quote."
+      ],
+      [
+        "What should I send an event agency to get a quote?",
+        "The objective in one sentence, the date or the possible dates, the city and the venue if they are chosen, the number of guests and where they come from, the format of the day, what the audience must see and hear, what is already taken care of, and your budget if you have one."
+      ],
+      [
+        "Should I tell the agency my budget?",
+        "Yes, if you have one. A stated budget makes it possible to propose the set-up that fits it, rather than an ideal proposal that must then be cut back."
+      ],
+      [
+        "How do I compare two event quotes?",
+        "Send the same brief to every agency, then compare line by line rather than total against total. A much lower quote may hide a missing line: no set-up day, no rehearsal, a smaller screen or no spare equipment. Ask each agency what is not included."
+      ],
+      [
+        "How can I lower the budget of an event without spoiling it?",
+        "Rethink the set-up rather than cutting a little from everything. Keep clear sound and a readable screen before effects, use one room for several moments, choose a venue you can access the day before, fit the screen to the room, and fix the date early."
+      ]
+    ],
+    "fr": [
+      [
+        "Combien coûte un événement d’entreprise à Casablanca ?",
+        "Il n’existe pas de prix catalogue : tout dépend de ce que l’événement doit accomplir. Un devis se construit ligne par ligne à partir du nombre d’invités, du lieu, de la durée, de la scène et de la technique, des jours de montage, de l’impression, de l’accueil et du calendrier. Un brief précis donne un devis précis."
+      ],
+      [
+        "Que faut-il envoyer à une agence événementielle pour obtenir un devis ?",
+        "L’objectif en une phrase, la date ou les dates possibles, la ville et le lieu s’ils sont choisis, le nombre d’invités et d’où ils viennent, le format de la journée, ce que le public doit voir et entendre, ce qui est déjà pris en charge, et votre budget si vous en avez un."
+      ],
+      [
+        "Faut-il donner son budget à l’agence ?",
+        "Oui, si vous en avez un. Un budget annoncé permet de proposer le dispositif qui lui correspond, plutôt qu’une proposition idéale qu’il faudra ensuite réduire."
+      ],
+      [
+        "Comment comparer deux devis d’événement ?",
+        "Envoyez le même brief à chaque agence, puis comparez ligne par ligne plutôt que total contre total. Un devis beaucoup plus bas peut cacher une ligne absente : pas de jour de montage, pas de répétition, un écran plus petit ou pas de matériel de secours. Demandez à chaque agence ce qui n’est pas compris."
+      ],
+      [
+        "Comment réduire le budget d’un événement sans l’abîmer ?",
+        "Repensez le dispositif plutôt que de rogner un peu partout. Gardez un son clair et un écran lisible avant les effets, utilisez une même salle pour plusieurs temps, choisissez un lieu accessible la veille, adaptez l’écran à la salle, et fixez la date tôt."
+      ]
+    ]
+  },
+  "cta": {
+    "en": [
+      "Looking for an accurate quote?",
+      "Send us your brief, even a rough one: the date, the venue and the number of guests. We will come back with a detailed quote, line by line."
+    ],
+    "fr": [
+      "Besoin d’un devis précis ?",
+      "Envoyez-nous votre brief, même sommaire : la date, le lieu et le nombre d’invités. Nous revenons vers vous avec un devis détaillé, ligne par ligne."
+    ]
+  },
   "related": {
     "events": [
       "convention",
