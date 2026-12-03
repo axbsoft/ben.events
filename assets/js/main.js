@@ -219,11 +219,20 @@
     if (!m) return null;
     return typeof m === 'string' ? { src: m, pos: '' } : { src: m[0], pos: m[1] || '' };
   }
+  // On a phone, a photo is fetched as its lighter copy (assets/img/_w/960/….webp, made by tools/site/images.py: a quarter
+  // of the weight, and still more pixels than the screen shows of it). A photo that has no copy yet is fetched itself.
+  var phone = window.matchMedia('(max-width: 700px)').matches;
+  function lighter(src) {
+    var m = phone && /^assets\/img\/(?!_w\/)(.+)\.(?:jpe?g|png)$/.exec(src);
+    return m ? 'assets/img/_w/960/' + m[1] + '.webp' : '';
+  }
   function paint(el) {
     var m = mediaOf(el.getAttribute('data-img'));
     if (!m || el.classList.contains('has-img')) return;
     if (m.pos) el.style.backgroundPosition = m.pos;
-    el.style.backgroundImage = 'url("' + m.src + '")';
+    var show = function (src) { el.style.backgroundImage = 'url("' + src + '")'; }, copy = lighter(m.src);
+    if (copy) { var probe = new Image(); probe.onerror = function () { show(m.src); }; probe.src = copy; }
+    show(copy || m.src);
     el.classList.add('has-img');
   }
   var galleryEl = $('.gallery'), galleryLater = [];
