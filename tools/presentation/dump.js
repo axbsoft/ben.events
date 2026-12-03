@@ -36,7 +36,7 @@ server.listen(0, '127.0.0.1', async () => {
       if (lang === 'fr') {
         data.projects = await page.evaluate(() => window.BEN_PROJECTS);
         data.services = await page.evaluate(() => window.BEN_SERVICES);
-        data.clients = await page.evaluate(() => [...document.querySelectorAll('.clients__group:not([aria-hidden]) img')].map(i => ({ src: i.getAttribute('src'), name: i.alt })));
+        data.clients = await page.evaluate(() => [...document.querySelectorAll('.trust__group:not([aria-hidden]) img')].map(i => ({ src: i.getAttribute('src'), name: i.alt })));
       }
     }
     // the QR code of the last slide: the site's page to book a call (book.html, which opens the calendar as a pop-up)

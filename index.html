@@ -318,8 +318,7 @@
           </a>
         </div>
         <div class="drop__foot">
-          <p class="drop__cities"><a href="event-agency-casablanca" data-page="city:casablanca" data-text-en="Casablanca" data-text-fr="Casablanca">Casablanca</a><i>·</i><a href="event-agency-rabat" data-page="city:rabat" data-text-en="Rabat" data-text-fr="Rabat">Rabat</a><i>·</i><a href="event-agency-marrakech" data-page="city:marrakech" data-text-en="Marrakech" data-text-fr="Marrakech">Marrakech</a><i>·</i><span data-text-en="all of Morocco" data-text-fr="tout le Maroc">all of Morocco</span></p>
-          <a class="drop__tel" href="tel:+212661118590">+212 661 11 85 90</a>
+          <p class="drop__cities"><a href="event-agency-casablanca" data-page="city:casablanca" data-text-en="Casablanca" data-text-fr="Casablanca">Casablanca</a><i>·</i><a href="event-agency-rabat" data-page="city:rabat" data-text-en="Rabat" data-text-fr="Rabat">Rabat</a><i>·</i><a href="event-agency-marrakech" data-page="city:marrakech" data-text-en="Marrakech" data-text-fr="Marrakech">Marrakech</a><i>·</i><span data-text-en="All of Morocco" data-text-fr="Tout le Maroc">All of Morocco</span></p>
           <a class="drop__all" href="projects" data-page="projects" data-text-en="All projects" data-text-fr="Toutes les réalisations">All projects</a>
         </div>
       </div>
@@ -398,7 +397,7 @@
       <span class="line"><span data-i18n="hero.l3">worth remembering.</span></span>
     </p>
     <div class="hero__foot">
-      <p class="hero__lede" data-i18n="hero.lede">We design and produce events for companies and institutions, all over Morocco.</p>
+      <p class="hero__lede" data-i18n="hero.lede">We design, produce and run corporate events across Morocco: conferences, ceremonies, receptions, and the stage, sound and screens behind them.</p>
       <div class="hero__actions">
         <a class="btn magnetic" href="#contact"><span data-i18n="hero.cta">Plan your event</span></a>
         <a class="link-arrow" href="#gallery"><span data-i18n="hero.cta2">View our work</span></a>
@@ -406,37 +405,69 @@
     </div>
   </div>
 
-  <a class="scroll-cue" href="#about" aria-label="Scroll"><span data-i18n="hero.scroll">Scroll to discover</span><i></i></a>
+  <a class="scroll-cue" href="#clients" aria-label="Scroll"><span data-i18n="hero.scroll">Scroll to discover</span><i></i></a>
 </section>
 
-<!-- About -->
-<section class="about section" id="about">
-  <div class="wrap about__grid">
-    <div class="about__text">
-      <p class="eyebrow" data-reveal><i></i><span data-i18n="about.eyebrow">The Agency</span></p>
-      <h2 class="h2" data-reveal data-i18n="about.title">One team, from design to production.</h2>
-      <p class="lede" data-reveal data-i18n="about.p1">Concept, scenography and audiovisual production under one roof, so that everything speaks with one voice.</p>
-      <!-- Our principles: what a client can hold us to. The agency page says each one at more length. -->
-      <p class="pillars__h" data-reveal data-i18n="about.principles">Our principles</p>
-      <ul class="pillars" data-reveal>
-        <li><b data-i18n="about.k1">Those who draw it build it</b><span data-i18n="about.v1">The same hands, from sketch to control desk.</span></li>
-        <li><b data-i18n="about.k2">You approve before we book</b><span data-i18n="about.v2">Concept and budget first.</span></li>
-        <li><b data-i18n="about.k3">One contact</b><span data-i18n="about.v3">From the first call to the final toast.</span></li>
-        <li><b data-i18n="about.k4">Nothing is improvised</b><span data-i18n="about.v4">Every sequence is written down.</span></li>
-      </ul>
-      <p class="about__more" data-reveal><a class="link-arrow" href="agency" data-page="agency" data-i18n="about.more">More about the agency</a></p>
-    </div>
-    <div class="about__visual">
-      <figure class="frame frame--tall" data-reveal="clip">
-        <div class="media media--a" data-img="about1" data-parallax="0.08"></div>
-      </figure>
-      <figure class="frame frame--small" data-reveal="clip">
-        <div class="media media--b" data-img="about2" data-parallax="-0.06"></div>
-      </figure>
-      <a class="seal magnetic" href="#contact" aria-label="Start a project" data-i18n-aria="nav.cta">
-        <svg class="seal__ring" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="sealPath" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#sealPath" data-i18n="seal.ring">START YOUR PROJECT ✦ LET’S TALK ABOUT IT ✦&nbsp;</textPath></text></svg>
-        <span class="seal__core" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span>
-      </a>
+<!-- Clients: their own logos, in their colours, each on a white tile, moving from right to left right under the
+     first picture. The list is content/clients.json: a logo added there joins the line. -->
+<section class="trust" id="clients" aria-labelledby="trust-t">
+  <div class="wrap">
+    <div class="trust__line" data-reveal>
+      <h2 class="eyebrow trust__pill" id="trust-t"><i aria-hidden="true"></i><span data-i18n="cl.pill">Trusted by</span></h2>
+      <div class="trust__marquee">
+        <!-- clients:logos -->
+        <div class="trust__track" style="animation-duration: 88s">
+          <ul class="trust__group">
+            <li class="client"><img src="assets/img/clients/allianz.svg" alt="Allianz" decoding="async" fetchpriority="low"></li>
+            <li class="client"><img src="assets/img/clients/attijariwafa-bank.png" alt="Attijariwafa bank" decoding="async" fetchpriority="low"></li>
+            <li class="client"><img src="assets/img/clients/axa.png" alt="AXA" decoding="async" fetchpriority="low"></li>
+            <li class="client"><img src="assets/img/clients/caf.svg" alt="CAF" decoding="async" fetchpriority="low"></li>
+            <li class="client"><img src="assets/img/clients/danone.svg" alt="Danone" decoding="async" fetchpriority="low"></li>
+            <li class="client"><img src="assets/img/clients/efe-maroc.png" alt="EFE Maroc" decoding="async" fetchpriority="low"></li>
+            <li class="client"><img src="assets/img/clients/hp.svg" alt="HP" decoding="async" fetchpriority="low"></li>
+            <li class="client"><img src="assets/img/clients/red-bull.svg" alt="Red Bull" decoding="async" fetchpriority="low"></li>
+            <li class="client"><img src="assets/img/clients/societe-generale.svg" alt="Société Générale" decoding="async" fetchpriority="low"></li>
+            <li class="client"><img src="assets/img/clients/we.png" alt="WE" decoding="async" fetchpriority="low"></li>
+          </ul>
+          <ul class="trust__group" aria-hidden="true">
+            <li class="client"><img src="assets/img/clients/allianz.svg" alt="" decoding="async" fetchpriority="low"></li>
+            <li class="client"><img src="assets/img/clients/attijariwafa-bank.png" alt="" decoding="async" fetchpriority="low"></li>
+            <li class="client"><img src="assets/img/clients/axa.png" alt="" decoding="async" fetchpriority="low"></li>
+            <li class="client"><img src="assets/img/clients/caf.svg" alt="" decoding="async" fetchpriority="low"></li>
+            <li class="client"><img src="assets/img/clients/danone.svg" alt="" decoding="async" fetchpriority="low"></li>
+            <li class="client"><img src="assets/img/clients/efe-maroc.png" alt="" decoding="async" fetchpriority="low"></li>
+            <li class="client"><img src="assets/img/clients/hp.svg" alt="" decoding="async" fetchpriority="low"></li>
+            <li class="client"><img src="assets/img/clients/red-bull.svg" alt="" decoding="async" fetchpriority="low"></li>
+            <li class="client"><img src="assets/img/clients/societe-generale.svg" alt="" decoding="async" fetchpriority="low"></li>
+            <li class="client"><img src="assets/img/clients/we.png" alt="" decoding="async" fetchpriority="low"></li>
+          </ul>
+          <ul class="trust__group" aria-hidden="true">
+            <li class="client"><img src="assets/img/clients/allianz.svg" alt="" decoding="async" fetchpriority="low"></li>
+            <li class="client"><img src="assets/img/clients/attijariwafa-bank.png" alt="" decoding="async" fetchpriority="low"></li>
+            <li class="client"><img src="assets/img/clients/axa.png" alt="" decoding="async" fetchpriority="low"></li>
+            <li class="client"><img src="assets/img/clients/caf.svg" alt="" decoding="async" fetchpriority="low"></li>
+            <li class="client"><img src="assets/img/clients/danone.svg" alt="" decoding="async" fetchpriority="low"></li>
+            <li class="client"><img src="assets/img/clients/efe-maroc.png" alt="" decoding="async" fetchpriority="low"></li>
+            <li class="client"><img src="assets/img/clients/hp.svg" alt="" decoding="async" fetchpriority="low"></li>
+            <li class="client"><img src="assets/img/clients/red-bull.svg" alt="" decoding="async" fetchpriority="low"></li>
+            <li class="client"><img src="assets/img/clients/societe-generale.svg" alt="" decoding="async" fetchpriority="low"></li>
+            <li class="client"><img src="assets/img/clients/we.png" alt="" decoding="async" fetchpriority="low"></li>
+          </ul>
+          <ul class="trust__group" aria-hidden="true">
+            <li class="client"><img src="assets/img/clients/allianz.svg" alt="" decoding="async" fetchpriority="low"></li>
+            <li class="client"><img src="assets/img/clients/attijariwafa-bank.png" alt="" decoding="async" fetchpriority="low"></li>
+            <li class="client"><img src="assets/img/clients/axa.png" alt="" decoding="async" fetchpriority="low"></li>
+            <li class="client"><img src="assets/img/clients/caf.svg" alt="" decoding="async" fetchpriority="low"></li>
+            <li class="client"><img src="assets/img/clients/danone.svg" alt="" decoding="async" fetchpriority="low"></li>
+            <li class="client"><img src="assets/img/clients/efe-maroc.png" alt="" decoding="async" fetchpriority="low"></li>
+            <li class="client"><img src="assets/img/clients/hp.svg" alt="" decoding="async" fetchpriority="low"></li>
+            <li class="client"><img src="assets/img/clients/red-bull.svg" alt="" decoding="async" fetchpriority="low"></li>
+            <li class="client"><img src="assets/img/clients/societe-generale.svg" alt="" decoding="async" fetchpriority="low"></li>
+            <li class="client"><img src="assets/img/clients/we.png" alt="" decoding="async" fetchpriority="low"></li>
+          </ul>
+        </div>
+        <!-- /clients:logos -->
+      </div>
     </div>
   </div>
 </section>
@@ -541,12 +572,34 @@
   </div>
 </section>
 
+<!-- The agency, next to the sound desk -->
+<section class="craft section" id="about">
+  <div class="wrap">
+    <div class="craft__box">
+      <figure class="craft__media" data-reveal="clip"><div class="media" data-img="craft" data-parallax="0.06"></div></figure>
+      <div class="craft__text">
+        <p class="eyebrow" data-reveal><i></i><span data-i18n="about.eyebrow">The Agency</span></p>
+        <h2 class="h2" data-reveal><span data-i18n="about.t1">Designed and run by the</span> <em data-i18n="about.t2">same team.</em></h2>
+        <p class="lede" data-reveal data-i18n="about.p1">Concept, scenography and audiovisual production under one roof, so that everything speaks with one voice.</p>
+        <p class="pillars__h" data-reveal data-i18n="about.principles">Our principles</p>
+        <ul class="pillars" data-reveal>
+          <li><b data-i18n="about.k1">Those who draw it build it</b><span data-i18n="about.v1">The same hands, from sketch to control desk.</span></li>
+          <li><b data-i18n="about.k2">You approve before we book</b><span data-i18n="about.v2">Concept and budget first.</span></li>
+          <li><b data-i18n="about.k3">One contact</b><span data-i18n="about.v3">One person answers, whatever the question.</span></li>
+          <li><b data-i18n="about.k4">Nothing is improvised</b><span data-i18n="about.v4">Every sequence is written down.</span></li>
+        </ul>
+        <p class="about__more" data-reveal><a class="link-arrow" href="agency" data-page="agency" data-i18n="about.more">More about the agency</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- Process -->
 <section class="process section" id="process">
   <div class="wrap">
     <header class="section__head">
       <p class="eyebrow" data-reveal><i></i><span data-i18n="pr.eyebrow">Our approach</span></p>
-      <h2 class="h2" data-reveal data-i18n="pr.title">From first conversation to final toast.</h2>
+      <h2 class="h2" data-reveal data-i18n="pr.title">You always know what comes next.</h2>
     </header>
     <ol class="steps">
       <li data-reveal>
@@ -554,28 +607,28 @@
           <span class="steps__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M20 4H4a1.5 1.5 0 0 0-1.5 1.5v10A1.5 1.5 0 0 0 4 17h3v3.5l4.5-3.5H20a1.5 1.5 0 0 0 1.5-1.5v-10A1.5 1.5 0 0 0 20 4z"/><path pathLength="1" d="M8 9.5v2"/><path pathLength="1" d="M12 8v5"/><path pathLength="1" d="M16 9.5v2"/></svg></span>
           <span class="steps__n" aria-hidden="true">01</span>
         </div>
-        <h3 data-i18n="pr.1.t">Listen</h3><p data-i18n="pr.1.d">We begin with you: the occasion, the guests, the feeling you want people to carry home.</p>
+        <h3 data-i18n="pr.1.t">Brief</h3><p data-i18n="pr.1.d">Your objective, your audience, your message. Then the date, the city and the budget.</p>
       </li>
       <li data-reveal>
         <div class="steps__top">
           <span class="steps__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M10 3.5c.6 3.9 2.1 5.4 6 6-3.9.6-5.4 2.1-6 6-.6-3.9-2.1-5.4-6-6 3.9-.6 5.4-2.1 6-6z"/><path pathLength="1" d="M18 14c.3 1.9 1.1 2.7 3 3-1.9.3-2.7 1.1-3 3-.3-1.9-1.1-2.7-3-3 1.9-.3 2.7-1.1 3-3z"/><path pathLength="1" d="M18.5 3.5v3"/><path pathLength="1" d="M17 5h3"/></svg></span>
           <span class="steps__n" aria-hidden="true">02</span>
         </div>
-        <h3 data-i18n="pr.2.t">Imagine</h3><p data-i18n="pr.2.d">A creative concept, mood boards and a clear budget, presented before a single supplier is booked.</p>
+        <h3 data-i18n="pr.2.t">Proposal</h3><p data-i18n="pr.2.d">A creative concept, mood boards and a clear budget: what your event will look like, and what it will cost.</p>
       </li>
       <li data-reveal>
         <div class="steps__top">
           <span class="steps__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M6 3.5V9"/><path pathLength="1" d="M6 13v7.5"/><path pathLength="1" d="M12 3.5v2"/><path pathLength="1" d="M12 9.5v11"/><path pathLength="1" d="M18 3.5V13"/><path pathLength="1" d="M18 17v3.5"/><circle pathLength="1" cx="6" cy="11" r="2"/><circle pathLength="1" cx="12" cy="7.5" r="2"/><circle pathLength="1" cx="18" cy="15" r="2"/></svg></span>
           <span class="steps__n" aria-hidden="true">03</span>
         </div>
-        <h3 data-i18n="pr.3.t">Orchestrate</h3><p data-i18n="pr.3.d">Venues, artisans, technicians and schedules, coordinated by one dedicated producer.</p>
+        <h3 data-i18n="pr.3.t">Preparation</h3><p data-i18n="pr.3.d">Venue, suppliers, technicians and schedules, coordinated by one dedicated producer.</p>
       </li>
       <li data-reveal>
         <div class="steps__top">
           <span class="steps__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect pathLength="1" x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path pathLength="1" d="M3.5 9.5h17"/><path pathLength="1" d="M8 3v4"/><path pathLength="1" d="M16 3v4"/><path pathLength="1" d="m8.5 14.5 2.5 2.5 4.5-5"/></svg></span>
           <span class="steps__n" aria-hidden="true">04</span>
         </div>
-        <h3 data-i18n="pr.4.t">Deliver</h3><p data-i18n="pr.4.d">On the day, our team runs every cue so that you are free to simply be present.</p>
+        <h3 data-i18n="pr.4.t">Show day</h3><p data-i18n="pr.4.d">Our own team sets up, runs every cue from the control desk, then dismantles. You look after your guests.</p>
       </li>
     </ol>
 
@@ -637,40 +690,8 @@
   </div>
 </section>
 
-<!-- Clients -->
-<section class="clients" id="clients">
-  <div class="wrap clients__head">
-    <p class="eyebrow" data-reveal><i></i><span data-i18n="cl.eyebrow">They trust us</span></p>
-    <h2 class="h2" data-reveal data-i18n="cl.title">Brands that leave nothing to chance.</h2>
-  </div>
-  <div class="clients__marquee" data-reveal>
-    <div class="clients__track">
-      <div class="clients__group">
-        <div class="client"><img src="assets/img/clients/allianz.svg" alt="Allianz" loading="lazy"></div>
-        <div class="client"><img src="assets/img/clients/attijariwafa-bank.png" alt="Attijariwafa bank" loading="lazy"></div>
-        <div class="client"><img src="assets/img/clients/axa.png" alt="AXA" loading="lazy"></div>
-        <div class="client"><img src="assets/img/clients/caf.svg" alt="CAF" loading="lazy"></div>
-        <div class="client"><img src="assets/img/clients/danone.svg" alt="Danone" loading="lazy"></div>
-        <div class="client"><img src="assets/img/clients/efe-maroc.png" alt="EFE Maroc" loading="lazy"></div>
-        <div class="client"><img src="assets/img/clients/hp.svg" alt="HP" loading="lazy"></div>
-        <div class="client"><img src="assets/img/clients/red-bull.svg" alt="Red Bull" loading="lazy"></div>
-        <div class="client"><img src="assets/img/clients/societe-generale.svg" alt="Société Générale" loading="lazy"></div>
-        <div class="client"><img src="assets/img/clients/we.png" alt="WE" loading="lazy"></div>
-      </div>
-      <div class="clients__group" aria-hidden="true">
-        <div class="client"><img src="assets/img/clients/allianz.svg" alt="" loading="lazy"></div>
-        <div class="client"><img src="assets/img/clients/attijariwafa-bank.png" alt="" loading="lazy"></div>
-        <div class="client"><img src="assets/img/clients/axa.png" alt="" loading="lazy"></div>
-        <div class="client"><img src="assets/img/clients/caf.svg" alt="" loading="lazy"></div>
-        <div class="client"><img src="assets/img/clients/danone.svg" alt="" loading="lazy"></div>
-        <div class="client"><img src="assets/img/clients/efe-maroc.png" alt="" loading="lazy"></div>
-        <div class="client"><img src="assets/img/clients/hp.svg" alt="" loading="lazy"></div>
-        <div class="client"><img src="assets/img/clients/red-bull.svg" alt="" loading="lazy"></div>
-        <div class="client"><img src="assets/img/clients/societe-generale.svg" alt="" loading="lazy"></div>
-        <div class="client"><img src="assets/img/clients/we.png" alt="" loading="lazy"></div>
-      </div>
-    </div>
-  </div>
+<!-- What clients say, and key figures -->
+<section class="clients" id="voices">
   <!-- Key figures and client quotes: written in assets/js/voices.js, and left out while that file is empty -->
   <div class="wrap voices" hidden>
     <ul class="figures"></ul>
@@ -680,7 +701,6 @@
 
 <!-- Contact -->
 <section class="contact section" id="contact">
-  <div class="contact__glow" aria-hidden="true"></div>
   <div class="wrap contact__grid">
     <div class="contact__intro">
       <p class="eyebrow" data-reveal><i></i><span data-i18n="ct.eyebrow">Start your project</span></p>
@@ -804,7 +824,7 @@
         <a href="privacy" data-legal="privacy" data-i18n="ft.privacy">Privacy policy</a>
         <a href="terms" data-legal="terms" data-i18n="ft.terms">Terms of use</a>
       </div>
-      <p class="footer__cities"><a href="event-agency-casablanca" data-page="city:casablanca">Casablanca</a><i>·</i><a href="event-agency-rabat" data-page="city:rabat">Rabat</a><i>·</i><a href="event-agency-marrakech" data-page="city:marrakech">Marrakech</a><i>·</i><span data-i18n="ft.morocco">all of Morocco</span></p>
+      <p class="footer__cities"><a href="event-agency-casablanca" data-page="city:casablanca">Casablanca</a><i>·</i><a href="event-agency-rabat" data-page="city:rabat">Rabat</a><i>·</i><a href="event-agency-marrakech" data-page="city:marrakech">Marrakech</a><i>·</i><span data-i18n="ft.morocco">All of Morocco</span></p>
       <a href="#top" class="to-top"><span data-i18n="ft.top">Back to top</span><i aria-hidden="true"></i></a>
     </div>
   </div>

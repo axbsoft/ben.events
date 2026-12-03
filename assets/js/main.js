@@ -20,14 +20,12 @@
   var MEDIA = {
     logo: '',        // e.g. 'assets/img/logo-white.svg' (replaces the drawn wordmark)
     hero: 'assets/img/hero.webp',     // a lighter copy of hero.jpg (the gala tables before the LED wall), made by tools/site/images.py
-    about1: 'assets/img/stage-runway.jpg',
-    about2: 'assets/img/control-desk-ballroom.jpg',
     service1: 'assets/img/conference-opening.jpg',
     service2: 'assets/img/graduation-ceremony.jpg',
     service3: 'assets/img/reception-golden-spheres.jpg',
     service4: 'assets/img/production-desk.jpg',
     statement: ['assets/img/light-beams.jpg', 'center 22%'],
-    craft: ['assets/img/wall/sound-console.jpg', 'center 62%'],   // /v2, the agency: the sound desk before the stage
+    craft: ['assets/img/wall/sound-console.jpg', 'center 62%'],   // the agency: the sound desk before the stage
     reel: 'assets/img/film-cover.jpg'                           // the cover shown before the film plays
   };
   // the photo of each service is given with the service (assets/js/services.js)
@@ -236,10 +234,9 @@
       nearIO.unobserve(entry.target);
       if (entry.target === galleryEl) {
         // the portfolio slides sideways: its first photos load now, the others once it starts moving
-        // (as a grid, on /v2: the five a large screen shows)
-        var slots = $$('[data-img]', galleryEl), first = galleryEl.classList.contains('gallery--grid') ? 5 : 4;
-        slots.slice(0, first).forEach(paint);
-        galleryLater = slots.slice(first);
+        var slots = $$('[data-img]', galleryEl);
+        slots.slice(0, 4).forEach(paint);
+        galleryLater = slots.slice(4);
       } else paint(entry.target);
     });
   }, { rootMargin: '800px 0px' }) : null;
@@ -317,17 +314,6 @@
     el.appendChild(said);
   }
 
-  // the words around the round button are spaced to close the circle exactly, whatever the language
-  function fitSeal() {
-    $$('.seal textPath').forEach(function (tp) {
-      var text = tp.parentNode, path = doc.getElementById((tp.getAttribute('href') || '').slice(1));
-      if (!path || !tp.getComputedTextLength) return;
-      text.style.letterSpacing = '0px';
-      var n = tp.textContent.length, len = tp.getComputedTextLength();
-      if (len > 0 && n) text.style.letterSpacing = ((path.getTotalLength() - .6 - len) / n).toFixed(3) + 'px';
-    });
-  }
-
   function setLang(next, save) {
     lang = next === 'fr' ? 'fr' : 'en';
     var dict = lang === 'fr' ? I18N.fr : en;
@@ -348,7 +334,6 @@
       var k = n.getAttribute('data-i18n-aria');
       n.setAttribute('aria-label', dict[k] != null ? dict[k] : enAria[k]);
     });
-    fitSeal();
     pjText();
     refText();
     waLinks();
@@ -366,7 +351,7 @@
     labelViewer();
     root.lang = lang;
     var m = I18N.meta[lang];
-    if (m && !root.hasAttribute('data-keep-title')) { doc.title = m.title; var d = $('meta[name="description"]'); if (d) d.content = m.desc; }   // a page with its own title (/v2) keeps it
+    if (m) { doc.title = m.title; var d = $('meta[name="description"]'); if (d) d.content = m.desc; }
     $$('[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
     if (save) { try { localStorage.setItem('ben-lang', lang); } catch (e) {} }
     // each language has its address (/ in English, /fr in French): the address bar follows the language on screen
@@ -523,7 +508,7 @@
 
   /* ---------- Scroll-driven: nav, progress, parallax, gallery, wall ---------- */
   var nav = $('.nav'), prog = $('.progress b');
-  var gallery = galleryEl && !galleryEl.classList.contains('gallery--grid') ? galleryEl : null, gbar = $('.gallery__bar b');   // a grid (/v2) does not slide sideways
+  var gallery = galleryEl, gbar = $('.gallery__bar b');
   var parallax = $$('[data-parallax]');
   var lastY = 0, vh = window.innerHeight, maxX = 0, desktop = false, ticking = false;
   var GALLERY_PACE = 0.62;   // page scroll needed for each pixel the portfolio slides sideways
@@ -602,7 +587,7 @@
   }, { passive: true });
   window.addEventListener('resize', measure);
   whenLoaded(measure);
-  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { fitSeal(); measure(); });
+  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(measure);
 
   /* ---------- Magnetic buttons, tilt (mouse only) ---------- */
   if (fine && !reduced) {

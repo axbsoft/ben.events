@@ -5,7 +5,6 @@
    This tool turns that into what a search engine (or a visitor arriving from one) is served:
 
      fr.html                                the home page in French                      -> /fr
-     v2.html, v3.html                       other layouts of the home, for review       -> /v2, /v3 (tools/site/versions.mjs; out of search engines)
      services/<slug>.html                   one page per service, in English             -> /services/<slug>
      fr/services/<slug>.html                the same in French                           -> /fr/services/<slug>
      projects.html, projects/<id>.html      the list of projects and one page each       -> /projects, /projects/<id>
@@ -52,7 +51,6 @@ import { GUIDE_WORDS } from './guides.mjs';
 import { PRODUCTION, STAGE_OFFER, PRODUCTION_WORDS } from './production.mjs';
 import { CONTRACTS, ROLES, LANGUAGES, CAREER_WORDS, WORK_WORDS, FORM_WORDS } from './careers.mjs';
 import { REG_WORDS, SAMPLE_GUESTS } from './registration.mjs';
-import { v2Page, v3Page } from './versions.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SITE = 'https://www.ben.events';
@@ -360,7 +358,6 @@ function dropMenu(l, home) {
         </div>
         <div class="drop__foot">
           <p class="drop__cities">${CITIES.map(c => link('city:' + c.id, k => tr(c.name, k))).join('<i>·</i>')}<i>·</i><span${texts(k => pw[k].allMorocco)}>${esc(pw[l].allMorocco)}</span></p>
-          <a class="drop__tel" href="tel:${PHONE.replace(/\s/g, '')}">${esc(PHONE)}</a>
           ${link('projects', k => W[k].allWork, 'drop__all')}
         </div>
       </div>
@@ -388,6 +385,22 @@ const srvAlso = l => `    <div class="srv__also" data-reveal>
         `<a href="${pageHref(l, page).slice(1)}" data-page="${page}"${/^production:/.test(page) ? LANGS.map(k => ` data-alt-${k}="${pageHref(k, page)}"`).join('') : ''}${LANGS.map(k => ` data-text-${k}="${att(name(k))}"`).join('')}>${esc(name(l))}</a>`).join('\n      ')}
     </div>`;
 home = home.replace(ALSO_BLOCK, (m, a, b) => a + srvAlso('en') + b);
+// the clients' logos, moving in a line under the first picture of the home page (content/clients.json: [file, name]).
+// The logos four times over (the line slides by two of them, then starts again: wide enough for any screen); only the
+// first is read out, and the speed stays the same when a logo is added. The files are fetched with the page, after the
+// rest (a logo waiting to be seen would arrive late: it enters from the side, already on screen).
+const CLIENTS = json('content/clients.json');
+const LOGOS_BLOCK = /(<!-- clients:logos -->\n)[\s\S]*?( *<!-- \/clients:logos -->)/;
+if (!LOGOS_BLOCK.test(home)) throw new Error('index.html: the lines "clients:logos" … "/clients:logos" are missing');
+if (!Array.isArray(CLIENTS) || !CLIENTS.length) throw new Error('content/clients.json: a list of [file, name] is expected');
+for (const [file, name] of CLIENTS) if (!name || !/^[a-z0-9-]+\.(svg|png|webp)$/.test(file) || !existsSync(join(ROOT, 'assets/img/clients', file))) throw new Error('content/clients.json: no logo "' + file + '" in assets/img/clients, or no name for it');
+const logoGroup = hidden => `          <ul class="trust__group"${hidden ? ' aria-hidden="true"' : ''}>
+${CLIENTS.map(([file, name]) => `            <li class="client"><img src="assets/img/clients/${file}" alt="${hidden ? '' : att(name)}" decoding="async" fetchpriority="low"></li>`).join('\n')}
+          </ul>`;
+home = home.replace(LOGOS_BLOCK, (m, a, b) => a + `        <div class="trust__track" style="animation-duration: ${Math.round(CLIENTS.length * 2 * 4.4)}s">
+${[false, true, true, true].map(logoGroup).join('\n')}
+        </div>
+` + b);
 
 /* ---------- 1. the home page: its head in English, and the whole page in French ---------- */
 const BLOCK = /(<!-- head:seo[^>]*-->\n)[\s\S]*?(\n<!-- \/head:seo -->)/;
@@ -442,9 +455,6 @@ function pageHref(l, page) {
   throw new Error('unknown page: ' + page);
 }
 write('fr.html', french(home));
-// /v2 and /v3: other layouts of the home page, for review (out of search engines)
-write('v2.html', v2Page(home));
-write('v3.html', v3Page(home));
 
 /* ---------- 2. the pages of the services and of the projects ---------- */
 const BRAND = '<span class="brand"><span class="brand__w"><b>ben</b>events</span><span class="brand__bar"><i></i><i></i><i></i><i></i></span><span class="brand__a">agency</span></span>';

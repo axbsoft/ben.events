@@ -7,7 +7,8 @@ What the team changes most often lives here, as data, and is edited on the admin
 |---|---|---|
 | `projects.json` | the portfolio: each project, its photos and facts; the kinds of events and the places | home page, /projects, each project's page, the pages of the cities and the events |
 | `blog/<id>.json` | one article of the blog each | /blog, each article |
-| `voices.json` | key figures and client quotes | home page (under the client logos), /agency |
+| `voices.json` | key figures and client quotes | home page (before the contact form), /agency |
+| `clients.json` | the clients whose logos move in a line under the first picture: `["file in assets/img/clients", "name"]` each. Not on the admin page: add the logo file, add its line here | home page |
 | `careers.json` | the positions of the careers page; an open one gets its own page and a job posting for Google | /careers, /careers/<id> (and /fr/carrieres) |
 
 Each save on the admin page is a commit to this repository, signed with the name of the person who made it.

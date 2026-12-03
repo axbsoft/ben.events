@@ -277,10 +277,10 @@ export const STAGE_OFFER = [
 export const PRODUCTION_WORDS = {
   en: { eyebrow: 'What we produce', offer: 'What we provide', others: 'Everything around the event', cover: n => `${n}: a project by benevents agency`,
         menuTitle: 'Everything an event needs, one team.', menuEyebrow: 'Our services', events: 'Events', stage: 'Stage & technical', allOf: 'See the page',
-        featured: 'Recent projects', seeProject: 'See the project', allMorocco: 'all of Morocco',
+        featured: 'Recent projects', seeProject: 'See the project', allMorocco: 'All of Morocco',
         kinds: { seminar: 'Seminars', launch: 'Product launches', openday: 'Open days', teambuilding: 'Team building' }, also: 'Around the event, by the same team' },
   fr: { eyebrow: 'Ce que nous produisons', offer: 'Ce que nous fournissons', others: 'Tout autour de l’événement', cover: n => `${n} : une réalisation de benevents agency`,
         menuTitle: 'Tout ce qu’un événement demande, une seule équipe.', menuEyebrow: 'Nos services', events: 'Événements', stage: 'Scène & technique', allOf: 'Voir la page',
-        featured: 'Réalisations récentes', seeProject: 'Voir la réalisation', allMorocco: 'tout le Maroc',
+        featured: 'Réalisations récentes', seeProject: 'Voir la réalisation', allMorocco: 'Tout le Maroc',
         kinds: { seminar: 'Séminaires', launch: 'Lancements de produit', openday: 'Journées portes ouvertes', teambuilding: 'Team building' }, also: 'Autour de l’événement, par la même équipe' }
 };
